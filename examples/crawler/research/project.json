@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Crawler research workflow demonstration",
+  "output": "research-site",
+  "repositories": [
+    {
+      "role": "documentation",
+      "url": "https://github.com/pwdel/autonomous-crawler-docs"
+    },
+    {
+      "role": "lab",
+      "url": "https://github.com/pwdel/autonomous-crawler-lab"
+    }
+  ]
+}

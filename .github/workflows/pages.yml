@@ -1,0 +1,35 @@
+name: Publish example research site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: example-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/check_marketplace.py
+      - run: python plugins/research-workflow/scripts/research.py --root examples/crawler build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: examples/crawler/research-site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy example
+        id: deployment
+        uses: actions/deploy-pages@v4

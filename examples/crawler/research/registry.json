@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {
+      "id": "research-question",
+      "title": "Demonstration: frame the crawler question",
+      "stage": "requirements",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T22:24:36.398308Z",
+      "updated_at": "2026-12-01T22:24:36.398308Z",
+      "question": "Which uncertainty should the next crawler experiment resolve?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/research-question.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "mechanics-plan",
+      "title": "Demonstration: plan a mechanics experiment",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T22:24:36.481638Z",
+      "updated_at": "2026-12-01T22:24:36.481638Z",
+      "question": "Which measurements are needed to calibrate the mechanics model?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/mechanics-plan.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "carrier-plan",
+      "title": "Demonstration: plan the carrier layout review",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T22:24:36.562625Z",
+      "updated_at": "2026-12-01T22:24:36.562625Z",
+      "question": "Which component revisions and interfaces must the carrier accommodate?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/carrier-plan.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    }
+  ],
+  "edges": [
+    {
+      "from": "research-question",
+      "to": "mechanics-plan",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "research-question",
+      "to": "carrier-plan",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    }
+  ]
+}
