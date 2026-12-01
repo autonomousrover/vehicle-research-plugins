@@ -60,6 +60,19 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def validate_source(source, ident):
+    if not isinstance(source, dict) or not web_url(source.get('repository')) or not source.get('path'):
+        raise ValueError(f'{ident}: source repository URL and path required')
+    if not re.fullmatch(r'[0-9a-f]{40}', source.get('commit', '')):
+        raise ValueError(f'{ident}: source commit must be a full 40-character SHA')
+    if not re.fullmatch(r'[A-Za-z0-9_./-]+', source['path']) or '..' in Path(source['path']).parts or source['path'].startswith('/'):
+        raise ValueError(f'{ident}: unsafe source path')
+
+
+def source_url(source):
+    return source['repository'].removesuffix('.git').rstrip('/') + '/blob/' + source['commit'] + '/' + source['path']
+
+
 def heading_slug(title):
     return re.sub(r'[^a-z0-9 -]', '', title.lower()).replace(' ', '-')
 
@@ -193,14 +206,10 @@ def validate(root, project, registry):
                 if unknown and (terminal or not tool.get('unknown_reason')):
                     raise ValueError(f'{ident}: software version must be exact, or explicitly unknown in draft')
             for source in node['sources']:
-                if not isinstance(source, dict):
-                    raise ValueError(f'{ident}: sources entries must be objects')
-                if not web_url(source.get('repository')) or not source.get('path'):
-                    raise ValueError(f'{ident}: source repository URL and path required')
-                if not re.fullmatch(r'[0-9a-f]{40}', source.get('commit', '')):
-                    raise ValueError(f'{ident}: source commit must be a full 40-character SHA')
-                if not re.fullmatch(r'[A-Za-z0-9_./-]+', source['path']) or '..' in Path(source['path']).parts:
-                    raise ValueError(f'{ident}: unsafe source path')
+                validate_source(source, ident)
+            for link in node.get('links', []):
+                if not isinstance(link, dict) or not link.get('label') or not web_url(link.get('url')):
+                    raise ValueError(f'{ident}: related links require label and HTTP(S) URL')
             for part in node['parts']:
                 if not isinstance(part, dict):
                     raise ValueError(f'{ident}: parts entries must be objects')
@@ -212,11 +221,16 @@ def validate(root, project, registry):
             for artifact in node['artifacts']:
                 if not isinstance(artifact, dict):
                     raise ValueError(f'{ident}: artifacts entries must be objects')
-                path = within(root, artifact['path'])
-                if path.is_relative_to(output):
-                    raise ValueError(f'{ident}: artifact path must not be inside generated output')
-                if not path.is_file() or sha256(path) != artifact.get('sha256'):
-                    raise ValueError(f'{ident}: artifact missing or hash mismatch: {artifact["path"]}')
+                if not re.fullmatch(r'[0-9a-f]{64}', artifact.get('sha256', '')):
+                    raise ValueError(f'{ident}: artifact requires exact SHA-256 hash')
+                if 'repository' in artifact:
+                    validate_source(artifact, ident)
+                else:
+                    path = within(root, artifact['path'])
+                    if path.is_relative_to(output):
+                        raise ValueError(f'{ident}: artifact path must not be inside generated output')
+                    if not path.is_file() or sha256(path) != artifact.get('sha256'):
+                        raise ValueError(f'{ident}: artifact missing or hash mismatch: {artifact["path"]}')
                 if not artifact.get('description'):
                     raise ValueError(f'{ident}: artifact description required')
         except (ValueError, KeyError, TypeError, OSError) as error:

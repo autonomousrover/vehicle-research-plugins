@@ -306,6 +306,31 @@ class WorkflowTests(unittest.TestCase):
             self.assertFalse(target.exists())
             self.assertEqual(len(list(destination.iterdir())), 1)
 
+    def test_immutable_git_artifacts_do_not_require_duplicate_local_files(self):
+        data = self.completed()
+        artifact = data['nodes'][0]['artifacts'][0]
+        artifact.update(repository='https://github.com/example/lab', commit='b' * 40)
+        self.save(data)
+        (self.root / 'research/raw.txt').unlink()
+        self.run_cli('build')
+        page = (self.root / 'research-site/stages/first.html').read_text()
+        self.assertIn('/blob/' + 'b' * 40 + '/research/raw.txt', page)
+        artifact['commit'] = 'main'
+        self.save(data)
+        self.assertIn('commit', self.run_cli('validate', ok=False).stderr)
+
+    def test_stage_related_links_are_rendered_and_safe(self):
+        self.init()
+        self.add()
+        data = self.registry()
+        data['nodes'][0]['links'] = [{'label': 'Original report', 'url': 'https://example.com/report'}]
+        self.save(data)
+        self.run_cli('build')
+        self.assertIn('href="https://example.com/report"', (self.root / 'research-site/stages/first.html').read_text())
+        data['nodes'][0]['links'][0]['url'] = 'javascript:alert(1)'
+        self.save(data)
+        self.run_cli('validate', ok=False)
+
 
 if __name__ == '__main__':
     unittest.main()

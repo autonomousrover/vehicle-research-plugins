@@ -23,6 +23,14 @@ Every registered node generates a page, index entry and graph vertex.
 | `parts` | Objects with `name`, `revision`, `product_url`, `manual_url`; include exact part numbers in the name and document compatibility uncertainty. |
 | `sources` | Objects with HTTP(S) `repository`, full 40-character `commit`, and repository-relative `path`. |
 | `artifacts` | Locally available objects with project-relative `path`, `sha256`, and `description`. Include inputs/configuration, raw results, failures, figures and environment manifest as applicable. |
+| `links` | Optional objects with `label` and HTTP(S) `url` linking original reports, manuals or interactive views. |
+
+An artifact may instead be an immutable Git snapshot: add `repository` and
+full `commit` to `path`, `sha256` and `description`. The builder links that exact
+snapshot without copying a potentially large raw file or depending on a mutable
+working path. Structural validation checks reference shape; import/audit tooling
+must verify its hash against `git show COMMIT:PATH` in the matching repository.
+Remote artifact content is not fetched by the dependency-free renderer.
 
 The runtime validator is `scripts/model.py`. It validates schema version, field
 shape, vocabularies, paths, duplicates, required notebook headings, local linked

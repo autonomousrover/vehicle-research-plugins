@@ -6,7 +6,7 @@ import re
 import shutil
 from urllib.parse import urlsplit
 
-from model import LINK, heading_slug, notebook_links, within, write_json
+from model import LINK, heading_slug, notebook_links, source_url, within, write_json
 
 STYLE = '''body{font:17px/1.6 system-ui,sans-serif;color:#1b2936;background:#fafbf9;
 max-width:1120px;margin:auto;padding:24px}a{color:#155b88}nav{display:flex;gap:24px;
@@ -110,16 +110,23 @@ def stage_page(root, node, registry, output):
         body += '<p>No stage-specific parts recorded. ' + e(node['metadata_notes']) + '</p>'
     body += '<h2>Pinned source snapshots</h2><ul>'
     for source in node['sources']:
-        url = source['repository'].removesuffix('.git').rstrip('/') + '/blob/' + source['commit'] + '/' + source['path']
+        url = source_url(source)
         body += f'<li><a href="{e(url)}">{e(source["path"])}</a> · <code>{e(source["commit"])}</code></li>'
     body += '</ul><h2>Artifacts and input/result hashes</h2><ul>'
     for artifact in node['artifacts']:
-        relative = within(root, artifact['path']).relative_to(root)
-        destination = output / 'sources' / relative
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(within(root, artifact['path']), destination)
-        body += f'<li><a href="../sources/{e(relative.as_posix())}">{e(artifact["description"])}</a> '
+        if 'repository' in artifact:
+            url = source_url(artifact)
+        else:
+            relative = within(root, artifact['path']).relative_to(root)
+            destination = output / 'sources' / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(within(root, artifact['path']), destination)
+            url = '../sources/' + relative.as_posix()
+        body += f'<li><a href="{e(url)}">{e(artifact["description"])}</a> '
         body += f'· SHA-256 <code>{e(artifact["sha256"])}</code></li>'
+    body += '</ul><h2>Related reports and views</h2><ul>'
+    for link in node.get('links', []):
+        body += f'<li><a href="{e(link["url"])}">{e(link["label"])}</a></li>'
     body += '</ul><h2>Research lineage</h2><ul>'
     for edge in registry['edges']:
         if node['id'] in (edge['from'], edge['to']):

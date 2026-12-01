@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-01
+
+- Support commit-pinned artifact links so future lab reruns preserve earlier evidence.
+- Add related report/view links to stage notebooks.
+
 ## 0.1.0 — 2026-12-01
 
 - Introduce a Codex marketplace with the Research Workflow plugin.
