@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,8 +16,13 @@ class ReleaseTests(unittest.TestCase):
             first=module.package(Path(d)/'first');second=module.package(Path(d)/'second')
             self.assertEqual(first,second)
             self.assertEqual(len(first),2)
-            with ZipFile(Path(d)/'first/engineering-story-0.1.0.zip') as archive:
+            version=json.loads((ROOT/'marketplace-release.json').read_text())['plugins']['engineering-story']
+            with ZipFile(Path(d)/'first'/f'engineering-story-{version}.zip') as archive:
                 self.assertIn('.codex-plugin/plugin.json',archive.namelist())
                 self.assertIn('skills/epic-story-writing/SKILL.md',archive.namelist())
+                self.assertIn('skills/project-showcase/SKILL.md',archive.namelist())
+                self.assertIn('agents/engineering_showcase_curator.toml',archive.namelist())
+                self.assertIn('scripts/showcase.py',archive.namelist())
+                self.assertIn('references/showcase-contract.md',archive.namelist())
                 self.assertIn('agents/engineering_evidence_classifier.toml',archive.namelist())
                 self.assertFalse(any('__pycache__' in p for p in archive.namelist()))

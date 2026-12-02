@@ -10,14 +10,18 @@ current publishing scripts and page inventory. Preserve legacy URLs and the
 chronological research graph.
 
 Use Project, Systems, Evidence and History as the stable main-navigation roles.
-Start with the finished-product target and its system cards. Within equal scope,
+For a visitor-facing homepage, route featured demonstrations and permanent
+software index through project-showcase. Place its gallery and software table
+below the hero and above the finished-product target/system cards. On History,
+place preserved showcase progression above the full chronological research graph.
+Within equal scope,
 show completed milestones first, followed by active, blocked and planned work,
 using explicit project order rather than update timestamps. Show actual readiness;
 an unfinished system can have many completed experiments.
 
 Each system page needs its intended outcome, acceptance gates and verdicts,
 subsystem links, classified evidence, useful figures/screenshots and next unmet
-gate. Put detailed experiment protocols, software catalogs, parts references and
+gate. Put detailed experiment protocols, parts references and
 visual exports under the associated system/evidence view. A new experiment adds
 evidence without becoming another top-menu item.
 

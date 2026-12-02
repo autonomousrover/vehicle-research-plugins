@@ -1,15 +1,15 @@
 # Vehicle Research Plugins
 
 A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.4.0** contains two independently versioned plugins:
+**0.5.0** contains two independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.4.0 | Reproducible notebooks, evidence and chronological research history |
-| Engineering Milestones and Stories | 0.1.0 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
+| Research Workflow | 0.5.0 | Reproducible notebooks, evidence and chronological research history |
+| Engineering Milestones and Stories | 0.2.0 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 
 The lab, documentation site and marketplace are separate repositories. The
-plugins supply ten skills, ten explicit agent roles and standard-library Python
+plugins supply eleven skills, eleven explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
 
 ## Install in Codex
@@ -50,9 +50,13 @@ existing files. It does not modify global Codex configuration. See
 | `$research-workflow:research-plan` | Define stages, dependencies and experiment acceptance criteria |
 | `$research-workflow:experiment-notebook` | Record tool versions, evidence, parts/manuals and experimental results |
 | `$research-workflow:research-graph` | Register stages and preserve directed historical lineage |
-| `$research-workflow:pages-curator` | Organize pages, index and graph navigation |
+| `$research-workflow:pages-curator` | Maintain engineering references, interactive views, homepage software table and archived showcase navigation |
 | `$research-workflow:visual-evidence` | Record figures, actual screenshots and their distinct capture provenance; enforce visual publication policy |
 | `$research-workflow:evidence-audit` | Review reproducibility and the claims supported by evidence |
+| `$engineering-story:milestone-mapping` | Classify evidence and define product/system acceptance |
+| `$engineering-story:evidence-navigation` | Organize system navigation beneath the visitor-facing showcase |
+| `$engineering-story:project-showcase` | Curate 3–4 interactive demonstrations, software usage/N/A and immutable showcase history |
+| `$engineering-story:epic-story-writing` | Prepare acceptance-driven engineering epics and stories |
 
 Example request:
 
@@ -141,6 +145,7 @@ For a fresh reinstall after refreshing the marketplace source:
 ```sh
 codex plugin remove research-workflow@vehicle-research-plugins
 codex plugin add research-workflow@vehicle-research-plugins
+codex plugin remove engineering-story@vehicle-research-plugins
 codex plugin add engineering-story@vehicle-research-plugins
 codex plugin list --marketplace vehicle-research-plugins --json
 ```
@@ -192,3 +197,25 @@ Run `research.py --root ROOT visual-audit` for honest legacy coverage gaps. Read
 [the visual contract](plugins/research-workflow/references/visual-evidence.md)
 for the schema, policy migration, source capture workflow and authenticity limits.
 The skill never fabricates screenshots or runs hidden browser capture services.
+
+## Visitor-facing project showcase
+
+Engineering Story 0.2.0 adds `$engineering-story:project-showcase` and the explicit
+`engineering_showcase_curator` role. The curator selects 3–4 compelling registered
+interactive demonstrations; Pages curator integrates them below the hero with
+honest simulation/bench/field scope and notebook/graph links. The permanent
+homepage software table lists official repositories/docs and derived experiment
+usage or N/A for unexecuted candidates. Exact run versions stay in notebooks.
+
+`showcase.py` validates the opt-in catalog and appends immutable, hashed editions
+with archived HTML, interactive assets, ordered captions and frozen experiment
+metadata. Its deterministic renderer supplies a homepage gallery/table, a software
+page, and dated showcase galleries with a clickable directed progression above
+the full historical evidence graph. Earlier editions remain reproducible when
+new selections replace them. Unknown historical publication dates are disclosed.
+
+Read the [showcase contract](plugins/engineering-story/references/showcase-contract.md)
+for templates, metadata, publication sequencing and CLI commands. Existing-site
+integration is explicit: this release adds reusable plugin capabilities and does
+not change the live crawler website. Automated checks verify declared file hashes
+and links; the curator still operates viewers and audits their dependency closure.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-12-02
+
+- Release Engineering Story 0.2.0 with project-showcase skill and engineering_showcase_curator role.
+- Add a validated software catalog with official repo/docs/license references, exact experiment-name joins and usage/N/A semantics.
+- Append immutable showcase editions with source-backed dates, frozen experiment metadata, archived homepage/interactive asset hashes and replacement lineage.
+- Render 3–4 interactive highlights, a permanent software table and dated clickable showcase history above the full research DAG.
+- Release Research Workflow 0.5.0 with Pages curator ownership of interactive engineering references, catalog upkeep and archive integration; preserve existing visual-evidence policy.
+- Add behavioral skill evaluation and automated presentation, archive-preservation, output-safety and release checks. Existing live sites require deliberate integration.
+
 ## 0.4.0 — 2026-12-01
 
 - Add the visual-evidence skill and explicit experiment_visual_recorder agent.

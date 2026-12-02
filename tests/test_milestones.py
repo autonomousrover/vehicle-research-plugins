@@ -82,7 +82,7 @@ class MilestoneTests(unittest.TestCase):
         from milestones import install_agents
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);result=install_agents(root)
-            self.assertEqual(len(result['installed_agents']),4)
+            self.assertEqual(len(result['installed_agents']),5)
             file=root/'.codex/agents/engineering_story_writer.toml';file.write_text('local edits')
             with self.assertRaises(ValueError):install_agents(root)
             self.assertEqual(file.read_text(),'local edits')
