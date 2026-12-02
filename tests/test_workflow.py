@@ -180,7 +180,7 @@ class WorkflowTests(unittest.TestCase):
     def test_agent_install_is_explicit_and_refuses_conflicts(self):
         self.run_cli('install-agents')
         agents = self.root / '.codex/agents'
-        self.assertEqual(len(list(agents.glob('*.toml'))), 5)
+        self.assertEqual(len(list(agents.glob('*.toml'))), 6)
         first = next(agents.glob('*.toml'))
         first.write_text('custom existing agent')
         self.run_cli('install-agents', ok=False)

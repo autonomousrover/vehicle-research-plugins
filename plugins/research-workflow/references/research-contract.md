@@ -24,6 +24,7 @@ Every registered node generates a page, index entry and graph vertex.
 | `sources` | Objects with HTTP(S) `repository`, full 40-character `commit`, and repository-relative `path`. |
 | `artifacts` | Locally available objects with project-relative `path`, `sha256`, and `description`. Include inputs/configuration, raw results, failures, figures and environment manifest as applicable. |
 | `links` | Optional objects with `label` and HTTP(S) `url` linking original reports, manuals or interactive views. |
+| `visuals` | Optional typed diagram/figure/screenshot entries referencing hashed artifacts, accessible captions and raw evidence; screenshots carry separate capture provenance. See [visual-evidence.md](visual-evidence.md). |
 
 An artifact may instead be an immutable Git snapshot: add `repository` and
 full `commit` to `path`, `sha256` and `description`. The builder links that exact
@@ -31,11 +32,21 @@ snapshot without copying a potentially large raw file or depending on a mutable
 working path. Structural validation checks reference shape; import/audit tooling
 must verify its hash against `git show COMMIT:PATH` in the matching repository.
 Remote artifact content is not fetched by the dependency-free renderer.
+An optional `local_mirror` explicitly declares a project-relative copy of a remote
+artifact; that copy must exist outside generated output and match its SHA-256.
+The current file at the remote artifact's `path` is not implicitly a mirror,
+because later runs may overwrite working results while old snapshots stay valid.
 
 The runtime validator is `scripts/model.py`. It validates schema version, field
 shape, vocabularies, paths, duplicates, required notebook headings, local linked
 files, artifact hashes, edge chronology and acyclicity. It verifies the presence
 of metadata, not the scientific truth or adequacy of a notebook's prose.
+
+The optional project `visual_policy` freezes explicit legacy IDs and requires a
+figure plus a distinct actual screenshot for new/selected terminal experiments.
+See [visual-evidence.md](visual-evidence.md) for opt-in, schema and migration.
+`visual-audit` reports legacy gaps without fabricating evidence or rewriting
+source hashes. Capture tool/source/time never replace historical run versions.
 
 Finished experiments (`completed`, `failed`, `superseded` with simulation/bench/
 field evidence) require nonempty software, pinned sources and hashed artifacts.

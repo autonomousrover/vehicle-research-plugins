@@ -1,6 +1,6 @@
 {
   "name": "research-workflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Organize engineering research, preserve reproducible experiment notebooks, and build a navigable historical research graph for GitHub Pages.",
   "author": {
     "name": "Vehicle Research Project"
@@ -15,7 +15,8 @@
       "Use $research-workflow:research-plan to structure the next research stage.",
       "Use $research-workflow:experiment-notebook to record this simulation and its tool versions.",
       "Use $research-workflow:research-graph to update the historical research graph.",
-      "Use $research-workflow:pages-curator to organize and validate research pages."
+      "Use $research-workflow:pages-curator to organize and validate research pages.",
+      "Use $research-workflow:visual-evidence to capture and validate figures and screenshots for every experiment stage."
     ]
   }
 }

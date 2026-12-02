@@ -1,15 +1,15 @@
 # Vehicle Research Plugins
 
 A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.3.0** contains two independently versioned plugins:
+**0.4.0** contains two independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.3.0 | Reproducible notebooks, evidence and chronological research history |
+| Research Workflow | 0.4.0 | Reproducible notebooks, evidence and chronological research history |
 | Engineering Milestones and Stories | 0.1.0 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 
 The lab, documentation site and marketplace are separate repositories. The
-plugins supply nine skills, nine explicit agent roles and standard-library Python
+plugins supply ten skills, ten explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
 
 ## Install in Codex
@@ -51,6 +51,7 @@ existing files. It does not modify global Codex configuration. See
 | `$research-workflow:experiment-notebook` | Record tool versions, evidence, parts/manuals and experimental results |
 | `$research-workflow:research-graph` | Register stages and preserve directed historical lineage |
 | `$research-workflow:pages-curator` | Organize pages, index and graph navigation |
+| `$research-workflow:visual-evidence` | Record figures, actual screenshots and their distinct capture provenance; enforce visual publication policy |
 | `$research-workflow:evidence-audit` | Review reproducibility and the claims supported by evidence |
 
 Example request:
@@ -176,3 +177,18 @@ it escapes raw HTML. Rich tables/math can use the existing report builder.
 3. Give the plugin its own version, test its capabilities and run the checks.
 
 The initial design and implementation scope are in [docs/design.md](docs/design.md).
+
+## Repeatable visual experiment pages
+
+Research Workflow 0.4.0 assigns figures/screenshots to the explicit
+`experiment_visual_recorder` role and `$research-workflow:visual-evidence` skill.
+The notebook recorder and Pages curator route through it. The optional project
+visual policy freezes historical exemptions and requires new/selected completed
+experiments to provide a readable figure and a distinct actual screenshot, linked
+to hashed raw evidence. Stage pages display them inline with captions and source
+revision/tool/capture provenance; original simulator versions remain unchanged.
+
+Run `research.py --root ROOT visual-audit` for honest legacy coverage gaps. Read
+[the visual contract](plugins/research-workflow/references/visual-evidence.md)
+for the schema, policy migration, source capture workflow and authenticity limits.
+The skill never fabricates screenshots or runs hidden browser capture services.

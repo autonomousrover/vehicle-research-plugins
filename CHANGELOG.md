@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2026-12-01
+
+- Add the visual-evidence skill and explicit experiment_visual_recorder agent.
+- Require routing from experiment recording and Pages curation through visual capture/provenance preparation.
+- Add typed figure, screenshot and diagram metadata with hashed image/raw artifacts and separate capture source/tool/time records.
+- Display inline stage visuals and meaningful planned procedure diagrams; expose legacy gaps without fabricating historical captures.
+- Add opt-in frozen legacy/new-stage visual policy and read-only visual-audit; selected/new finished experiments require both a figure and a distinct actual screenshot.
+- Preserve original simulation versions and commit-pinned remote visual references.
+
 ## 0.3.0 — 2026-12-01
 
 - Add Engineering Milestones and Stories 0.1.0: three skills, four explicit custom agents, epic/story templates, and a milestone overlay validator and static publisher.

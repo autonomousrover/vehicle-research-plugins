@@ -15,8 +15,10 @@ executing environment; attach version-command output or the execution manifest.
 Historical records use the historical manifest, not today's installed tools.
 
 Record actual source commit, input/result hashes, raw traces and failed cases.
-Attach readable figures/trace views with units and evidence boundaries. Preserve
-raw data and identify screenshot source revisions separately from run manifests.
+**Required routing:** use the visual-evidence skill and assign
+`experiment_visual_recorder` for figures, actual screenshots and capture metadata.
+If delegation is unavailable, read that role's TOML and assume its ownership.
+Preserve raw data and screenshot source revisions separately from run manifests.
 Associate the record with its milestone when a project hierarchy is present.
 Add exact component revision, product link and manual link, or explain why parts
 are inapplicable. Keep assumptions, manufacturer specifications and physical
@@ -29,7 +31,7 @@ be a completed experiment; execution failure can be marked failed. Preserve both
 cases and exclusions. Missing versions or immutable evidence keep the record in
 draft. New runs get new nodes and links; old results retain their original tools.
 
-Run `validate` and `build`, inspect the generated notebook and graph registration,
+Run `visual-audit`, `validate` and `build`, inspect the generated notebook and graph registration,
 and return the record ID, tool versions, evidence paths, interpretation and
 remaining gaps. The `experiment_recorder` role owns notebook/provenance preparation;
 the integration owner applies shared registry changes.

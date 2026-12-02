@@ -20,13 +20,18 @@ dates, exact applicable tools/versions, source snapshot, parts/manuals, evidence
 and next action. Draft pages show unknowns explicitly. Maintain index, graph and
 earlier/later links from one registry rather than editing parallel lists.
 
+**Required routing:** use visual-evidence and route stage figures, actual
+screenshots and capture provenance to `experiment_visual_recorder`. When that
+role is unavailable, read its TOML and assume the same ownership. Check the
+project's explicit visual policy; use `visual-audit` to report legacy gaps.
+
 Run `scripts/research.py --root ROOT validate` then `build`. Inspect the generated
 index, graph, a planned notebook and each changed executed notebook. Check links,
 images, hashes and HTML escaping. The scaffold validates local Markdown links;
-Executed experiment pages need readable figures or trace views with units and
-scope, plus raw evidence links. Publication screenshots document appearance;
-record their source revision and distinguish them from experiment measurements.
-use browser/link tooling for external URLs and final hosted URLs. Keep raw HTML
+Executed experiment pages need readable figures with units/scope, actual
+screenshots and full-size/raw evidence links. Capture provenance must identify
+the actual displayed source revision and remain separate from the original run.
+Use browser/link tooling for external URLs and final hosted URLs. Keep raw HTML
 out of notebooks; the built-in renderer supports headings, fenced code and links.
 
 For an existing site, integrate generated output in a deliberate subtree and
