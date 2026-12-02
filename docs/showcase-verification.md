@@ -42,3 +42,39 @@ review, actual viewer operation and authorized site publication.
 Overlay validation checks declarations, references, available hashes and
 chronology; evidence-audit and Pages curation establish scientific claims,
 publication truth, official license/source identity and live interaction.
+
+## Publication workflow extension — marketplace 0.6.0
+
+Engineering Story 0.3.0 and Research Workflow 0.6.0 add a read-only publication
+gate and required review/table reconciliation for major interactive experiments.
+This extension changes distribution assets only; no consuming repository,
+installed role, global configuration, deployed site or GitHub release was changed.
+
+Validation in the isolated feature checkout:
+
+- 81 standard-library unittest cases passed, including 13 publication scenarios.
+- Marketplace checker passed with independently versioned manifests and valid
+  skill entrypoints/agent TOMLs; research and milestone example validation passed.
+- Release tests produced reproducible plugin archives and verified the new
+  publication-plan reference is packaged.
+- Publication tests cover unchanged-card major reviews, retain-current rationale,
+  stale copy/source archives, selection/order/preview/claim changes, read-only
+  deterministic planning, CLI blockers, pinned identity across registry edits,
+  prepared-publication rejection, CAD/layout/visualization usage and archive
+  viewer/preview relocation without altering experiment metadata.
+- Baseline independent skill evaluation identified missing unchanged-selection
+  review and misleading CAD/visualization N/A semantics. Updated guidance resolves
+  these; review found a preview-relocation mismatch, reproduced by a failing test
+  and corrected before the full suite passed.
+- Skill-creator quick_validate was attempted but unavailable because this local
+  Python lacks PyYAML. The marketplace validator checks distributed frontmatter,
+  descriptions, names and size. No runtime dependency was added.
+
+The gate trusts the caller's actual outgoing display metadata, publication
+inventory and explicit reconciliation attestation. It checks declared hashes,
+not deployment truth or scientific claims. The site integration must obtain
+source-backed outgoing state, inventory all newly published major experiments,
+operate viewers and verify actual deployment before appending a confirmed edition.
+Preservation blocks changes to an outgoing presentation; an unchanged display
+does not retroactively repair a prior unarchived revision. Recover that checkpoint
+when discovered rather than rewriting older immutable editions.

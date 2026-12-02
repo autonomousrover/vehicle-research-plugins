@@ -1,12 +1,12 @@
 # Vehicle Research Plugins
 
 A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.5.0** contains two independently versioned plugins:
+**0.6.0** contains two independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.5.0 | Reproducible notebooks, evidence and chronological research history |
-| Engineering Milestones and Stories | 0.2.0 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
+| Research Workflow | 0.6.0 | Reproducible notebooks, evidence and chronological research history |
+| Engineering Milestones and Stories | 0.3.0 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 
 The lab, documentation site and marketplace are separate repositories. The
 plugins supply eleven skills, eleven explicit agent roles and standard-library Python
@@ -219,3 +219,26 @@ for templates, metadata, publication sequencing and CLI commands. Existing-site
 integration is explicit: this release adds reusable plugin capabilities and does
 not change the live crawler website. Automated checks verify declared file hashes
 and links; the curator still operates viewers and audits their dependency closure.
+
+
+## Publish major interactive experiments
+
+Engineering Story 0.3.0 and Research Workflow 0.6.0 require homepage demonstration
+review and software-table reconciliation whenever a new major experiment with an
+interactive visualization is published. The best four demos may remain, with an
+explicit reasoned review. Executed CAD/layout/export/visualization stages count
+as software usage when pinned sources, artifacts and version evidence support
+them, retaining their original evidence kind. Older breadboard reports can be
+related-history links without claiming a schematic demonstrates physical testing.
+
+Integrate the read-only `showcase.py plan-publication --proposal FILE --check`
+gate in the real site builder. It fingerprints proposed/outgoing displays and
+blocks a selection/order/preview/claim change until the actual outgoing confirmed
+presentation is preserved. A stale archive ID does not satisfy preservation.
+Prepared plans remain separate from confirmed publication records. Read
+[publication-plan.md](plugins/engineering-story/references/publication-plan.md)
+for the JSON interface, archive relocation, recovery and deployment boundary.
+
+These are reusable distribution capabilities. Custom agent TOMLs are not installed
+or scheduled by this release, and no consuming site, lab, global configuration,
+publication or release is changed automatically.

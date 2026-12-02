@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-12-02
+
+- Release Engineering Story 0.3.0 and Research Workflow 0.6.0.
+- Require demonstration review and software-table reconciliation for every new major interactive experiment publication, including reasoned retain-current decisions.
+- Add a read-only publication plan/gate with display fingerprints, review blockers and verified outgoing-edition preservation before presentation changes.
+- Preserve original display identity across replay archive relocation; reject mismatched claims/content and keep prepared plans outside confirmed publication history.
+- Count executed CAD/layout/export/visualization stages with source/artifact/version evidence while retaining documentation/physical evidence boundaries.
+- Guide older breadboard references into related history without treating schematics as physical bench evidence.
+- Add behavioral publication, preservation, provenance, immutability and release coverage; no target-site changes, role installation or publishing is implied.
+
 ## 0.5.0 — 2026-12-02
 
 - Release Engineering Story 0.2.0 with project-showcase skill and engineering_showcase_curator role.
