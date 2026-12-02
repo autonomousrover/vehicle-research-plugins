@@ -78,3 +78,14 @@ operate viewers and verify actual deployment before appending a confirmed editio
 Preservation blocks changes to an outgoing presentation; an unchanged display
 does not retroactively repair a prior unarchived revision. Recover that checkpoint
 when discovered rather than rewriting older immutable editions.
+
+
+## Display fingerprint patch — marketplace 0.6.1
+
+Engineering Story 0.3.1 preserves the homepage's visible evidence-scope label and
+result destination in the display identity. Five new regression scenarios first
+reproduced missed preservation, missing route validation and legacy identity gaps.
+The patch detects scope/link-only changes, recovers omitted historical fields only
+from frozen edition cards, keeps genuinely unknown values null, rejects an explicit
+null that hides a known archive claim, and leaves historical edition bytes intact.
+Research Workflow remains 0.6.0. Source and replay hashes remain strict.

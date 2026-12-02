@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-12-02
+
+- Release Engineering Story 0.3.1; retain Research Workflow 0.6.0.
+- Include homepage evidence-scope labels and result-page destinations in display fingerprints and preservation triggers.
+- Normalize legacy canonical presentation fields only from immutable frozen edition cards; retain explicit unknowns and strict source/content identity without rewriting archives.
+- Validate declared result destinations and add five regression scenarios for scope/link changes and honest legacy compatibility.
+
 ## 0.6.0 — 2026-12-02
 
 - Release Engineering Story 0.3.0 and Research Workflow 0.6.0.
