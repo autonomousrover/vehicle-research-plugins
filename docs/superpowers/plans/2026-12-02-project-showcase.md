@@ -27,10 +27,24 @@ Preserve experiment IDs, historical versions, raw evidence, research DAG and Pro
 - [x] Update marketplace to 0.5.0, Engineering Story to 0.2.0, Research Workflow to 0.5.0; update manifests, README, changelog and release tests.
 - [x] Run full unittest suite, marketplace checks, both example builders and reproducible ZIP packaging. Inspect generated presentation fixture.
 - [x] Independent review before merge; resolve material issues.
-- [ ] Commit feature branch; push and merge verified commit to main; verify GitHub main SHA and CI. Tag/package v0.5.0 release.
-- [ ] Refresh the existing local marketplace source without overwriting unrelated files; reinstall both plugins with native CLI and verify installed versions/cache contents.
-- [ ] Verify every requirement against authoritative source, remote main, release and local installation before marking goal complete.
+- [x] Commit feature branch; push and merge verified commit to main; verify GitHub main SHA and CI. Tag/package v0.5.0 release.
+- [x] Refresh the existing local marketplace source without overwriting unrelated files; reinstall both plugins with native CLI and verify installed versions/cache contents.
+- [x] Verify every requirement against authoritative source, remote main, release and local installation before marking goal complete.
 
 ## Baseline evidence
 
 The read-only baseline agent identified that existing skills lack canonical showcase selection, software-catalog usage semantics, append-only editions, replacement lifecycle and generated showcase-history checks. Existing screenshot provenance remains required; interactive demonstrations are complementary published artifacts.
+
+
+## Completion record
+
+Implementation/release commit: `22d3f3699d8d9a4d7a88690391eef2f60d2e7d63`.
+Both branch and main GitHub checks passed (Python 3.11/3.13).
+Published tag/release: https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.5.0
+Remote ZIP digests match the locally reproduced packages. The original local
+marketplace checkout is on main. Native Codex remove/add reinstalled both plugins
+and list confirms installed/enabled: Research Workflow 0.5.0, Engineering Story
+0.2.0. All 42 distributed plugin files match their installed caches byte-for-byte;
+the cached CLI validates/build-checks the two-edition fixture. Both crawler projects
+have all 11 matching role definitions; 8 new/updated files were installed with
+backups of replacements. Live website content was not changed.
