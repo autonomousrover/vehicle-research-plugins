@@ -1,13 +1,16 @@
 # Vehicle Research Plugins
 
-A small Codex plugin marketplace for the autonomous vehicle project. The first
-plugin, **Research Workflow**, organizes builds into research stages, preserves
-experimental notebooks, and generates GitHub Pages with a directed research
-history. Add future plugins beside it under `plugins/`.
+A small Codex plugin marketplace for the autonomous vehicle project. Release
+**0.3.0** contains two independently versioned plugins:
 
-This is a working initial scaffold. It includes six skills, five custom agent
-definitions, a Python CLI, a sample project, validation tests and CI. It has not
-migrated the existing vehicle websites or run new vehicle simulations.
+| Plugin | Version | Purpose |
+| --- | --- | --- |
+| Research Workflow | 0.3.0 | Reproducible notebooks, evidence and chronological research history |
+| Engineering Milestones and Stories | 0.1.0 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
+
+The lab, documentation site and marketplace are separate repositories. The
+plugins supply nine skills, nine explicit agent roles and standard-library Python
+tools. Project evidence and planning artifacts live in the consuming repositories.
 
 ## Install in Codex
 
@@ -16,6 +19,7 @@ From this checkout:
 ```sh
 codex plugin marketplace add .
 codex plugin add research-workflow@vehicle-research-plugins
+codex plugin add engineering-story@vehicle-research-plugins
 ```
 
 Or open the Codex/ChatGPT desktop Plugins Directory, choose **Vehicle Research
@@ -31,6 +35,7 @@ Custom agent roles require a separate explicit project installation:
 
 ```sh
 python3 plugins/research-workflow/scripts/research.py --root /absolute/path/to/project install-agents
+python3 plugins/engineering-story/scripts/milestones.py --root /absolute/path/to/project install-agents
 ```
 
 This copies TOML definitions into the target `.codex/agents/` without replacing
@@ -64,6 +69,8 @@ Requires Python 3.11 or later; no packages to install. From the marketplace root
 ```sh
 python3 plugins/research-workflow/scripts/research.py --root examples/crawler validate
 python3 plugins/research-workflow/scripts/research.py --root examples/crawler build
+python3 plugins/engineering-story/scripts/milestones.py --root examples/crawler validate
+python3 plugins/engineering-story/scripts/milestones.py --root examples/crawler build
 python3 -m http.server 8000 --directory examples/crawler/research-site
 ```
 
@@ -106,6 +113,39 @@ Existing `autonomous-crawler-docs` pages and its committed-lab report builder
 remain authoritative until a deliberate migration. This tool generates a separate
 `research-site/`; it does not rewrite existing pages or preserve legacy URLs
 automatically. The Pages curator skill covers inventory and migration.
+
+## Milestones and optional stories
+
+Use `$engineering-story:milestone-mapping` to classify every historical node as
+evidence, integration, reference or breadcrumb and associate it with product,
+system or subsystem targets in `research/hierarchy.json`. Acceptance gates derive
+readiness; a finished simulation does not finish a physical system. The overlay
+keeps original chronological edges and exact historical evidence intact.
+
+Use `$engineering-story:evidence-navigation` for Project, Systems, Evidence and
+History navigation. Recent experiments belong under their systems. The CLI
+generates system summaries, acceptance tables, evidence lists and a separate
+HTML/SVG/JSON milestone graph. Existing-site integration is explicit.
+
+Use `$engineering-story:epic-story-writing` when a backlog is requested. Its epic
+and story templates link outcomes, Given/When/Then criteria, evidence kind,
+dependencies and definition of done to unmet acceptance gates. Installation or
+milestone mapping does not create stories or external tickets automatically.
+
+Read the [milestone contract](plugins/engineering-story/references/milestone-contract.md)
+and [design/verification plan](docs/milestones-and-stories.md).
+
+For a fresh reinstall after refreshing the marketplace source:
+
+```sh
+codex plugin remove research-workflow@vehicle-research-plugins
+codex plugin add research-workflow@vehicle-research-plugins
+codex plugin add engineering-story@vehicle-research-plugins
+codex plugin list --marketplace vehicle-research-plugins --json
+```
+
+Project agent definitions are separate from plugin caches. Preserve any locally
+modified role before replacing it; both explicit installers refuse conflicts.
 
 ## Validate and publish
 

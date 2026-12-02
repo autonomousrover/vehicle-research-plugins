@@ -11,6 +11,10 @@ before changing files. For this crawler's current report builder, preserve its
 clean-lab requirement, commit-pinned source links and existing public URLs.
 
 Inventory every research page, including simulations, layouts and visual exports.
+When `research/hierarchy.json` exists, use Engineering Story's evidence-navigation
+skill for system-first presentation. Keep the main menu at Project, Systems,
+Evidence and History; place recent experiments under their associated system.
+Preserve the historical DAG independently of milestone acceptance and hierarchy.
 Map each to a registered notebook and stable ID. Pages must show stage/status,
 dates, exact applicable tools/versions, source snapshot, parts/manuals, evidence
 and next action. Draft pages show unknowns explicitly. Maintain index, graph and
@@ -19,6 +23,9 @@ earlier/later links from one registry rather than editing parallel lists.
 Run `scripts/research.py --root ROOT validate` then `build`. Inspect the generated
 index, graph, a planned notebook and each changed executed notebook. Check links,
 images, hashes and HTML escaping. The scaffold validates local Markdown links;
+Executed experiment pages need readable figures or trace views with units and
+scope, plus raw evidence links. Publication screenshots document appearance;
+record their source revision and distinguish them from experiment measurements.
 use browser/link tooling for external URLs and final hosted URLs. Keep raw HTML
 out of notebooks; the built-in renderer supports headings, fenced code and links.
 

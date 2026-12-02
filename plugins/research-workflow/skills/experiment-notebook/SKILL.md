@@ -15,6 +15,9 @@ executing environment; attach version-command output or the execution manifest.
 Historical records use the historical manifest, not today's installed tools.
 
 Record actual source commit, input/result hashes, raw traces and failed cases.
+Attach readable figures/trace views with units and evidence boundaries. Preserve
+raw data and identify screenshot source revisions separately from run manifests.
+Associate the record with its milestone when a project hierarchy is present.
 Add exact component revision, product link and manual link, or explain why parts
 are inapplicable. Keep assumptions, manufacturer specifications and physical
 measurements separate. Recorded replay is not a new physics run. Routing/DRC is

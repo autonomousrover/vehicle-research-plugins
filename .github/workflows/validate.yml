@@ -19,3 +19,6 @@ jobs:
       - run: python scripts/check_marketplace.py
       - run: python plugins/research-workflow/scripts/research.py --root examples/crawler validate
       - run: python plugins/research-workflow/scripts/research.py --root examples/crawler build
+      - run: python plugins/engineering-story/scripts/milestones.py --root examples/crawler validate
+      - run: python plugins/engineering-story/scripts/milestones.py --root examples/crawler build
+      - run: python plugins/engineering-story/scripts/milestones.py --root examples/crawler build --check

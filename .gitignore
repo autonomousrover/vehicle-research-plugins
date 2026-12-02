@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 .DS_Store
 examples/crawler/research-site/
+examples/crawler/milestones/
 *.tmp

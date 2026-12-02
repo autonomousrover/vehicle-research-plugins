@@ -1,11 +1,31 @@
 {
   "name": "vehicle-research-plugins",
-  "interface": {"displayName": "Vehicle Research Plugins"},
+  "interface": {
+    "displayName": "Vehicle Research Plugins"
+  },
   "plugins": [
     {
       "name": "research-workflow",
-      "source": {"source": "local", "path": "./plugins/research-workflow"},
-      "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
+      "source": {
+        "source": "local",
+        "path": "./plugins/research-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "engineering-story",
+      "source": {
+        "source": "local",
+        "path": "./plugins/engineering-story"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
       "category": "Productivity"
     }
   ]

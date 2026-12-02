@@ -18,3 +18,8 @@ python3 plugins/research-workflow/scripts/research.py --root examples/crawler bu
 
 The untracked `research-site/` output includes an index, directed graph and three
 notebook pages. Serve it with a static HTTP server; no external JavaScript is used.
+The Engineering Story demonstration adds `research/hierarchy.json`. After building
+the chronological research site, run the milestone CLI and open
+`milestones/index.html` or `milestones/graph.html`. Its product and two systems
+remain planned. The overlay classifies all three demonstration records and does
+not change their original research identities or claim actual vehicle evidence.

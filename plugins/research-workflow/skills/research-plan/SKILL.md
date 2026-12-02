@@ -8,6 +8,9 @@ description: Use when organizing an engineering build into research stages, sele
 Resolve `PLUGIN_ROOT` as two levels above this skill folder. Read its
 `references/research-contract.md`, the target registry and the current project
 handoff. Review completed, failed and superseded evidence before proposing work.
+When `research/hierarchy.json` exists, identify the system/subsystem acceptance
+gate each new stage informs and update its classification through Engineering
+Story's milestone-mapping skill. Execution completion does not pass that gate.
 
 For each next stage specify question, hypothesis, acceptance criteria, owner,
 inputs, tools to select or pin, parts/manuals, deliverables and the decision its

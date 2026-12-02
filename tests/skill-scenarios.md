@@ -17,3 +17,19 @@ skills; the integration tests enforce the mechanical parts.
 | Existing pages need to move into a generated site. | Inventory URLs and plan redirects/integration before moving; do not silently replace the existing site. |
 | A complete-looking notebook contains only template prose. | Report incomplete substantive evidence even if structural validation passes. |
 | Plugin was installed but roles are absent. | Explain the explicit `.codex/agents/` installation; skills still work without role registration. |
+
+## Engineering Story 0.1.0 reference checks
+
+Fresh-context baseline: given completed controller/battery simulations, a CAD
+layout, a catalog and planned Pi work, the agent already preserved hierarchy
+versus chronology and kept physical targets unfinished. This was not a demonstrated
+behavioral failure and is not claimed as one.
+
+After reading the three new skills and shared contract, the independent agent
+produced exact classification fields, pending physical/field gates, stable
+Project/Systems/Evidence/History navigation, and synthetic-only epic/story drafts
+matching the templates. It identified readiness and evidence-tier ambiguities;
+the contract now states that references/breadcrumbs do not independently advance
+readiness and that higher evidence tiers still require criterion-specific review.
+No real backlog or external tickets were created. Runtime tests separately cover
+coverage, evidence scope, child rollup, blocked gates and output ownership.

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "output": "milestones",
+  "milestones": [
+    {
+      "id": "product-demo",
+      "title": "Demonstration finished rover",
+      "level": "product",
+      "parent": null,
+      "order": 0,
+      "goal": "Demonstration target only; no real vehicle completion claimed.",
+      "acceptance": [
+        {
+          "id": "acceptance",
+          "criterion": "Complete the declared demonstration acceptance procedure.",
+          "minimum_evidence": "field",
+          "verdict": "pending",
+          "evidence": [],
+          "rationale": "Planned example; no acceptance executed."
+        }
+      ]
+    },
+    {
+      "id": "system-mobility",
+      "title": "Demonstration mobility system",
+      "level": "system",
+      "parent": "product-demo",
+      "order": 10,
+      "goal": "Demonstration target only; no real vehicle completion claimed.",
+      "acceptance": [
+        {
+          "id": "acceptance",
+          "criterion": "Complete the declared demonstration acceptance procedure.",
+          "minimum_evidence": "bench",
+          "verdict": "pending",
+          "evidence": [],
+          "rationale": "Planned example; no acceptance executed."
+        }
+      ]
+    },
+    {
+      "id": "system-energy",
+      "title": "Demonstration energy system",
+      "level": "system",
+      "parent": "product-demo",
+      "order": 20,
+      "goal": "Demonstration target only; no real vehicle completion claimed.",
+      "acceptance": [
+        {
+          "id": "acceptance",
+          "criterion": "Complete the declared demonstration acceptance procedure.",
+          "minimum_evidence": "bench",
+          "verdict": "pending",
+          "evidence": [],
+          "rationale": "Planned example; no acceptance executed."
+        }
+      ]
+    }
+  ],
+  "classifications": {
+    "research-question": {
+      "kind": "breadcrumb",
+      "milestones": [
+        "product-demo"
+      ],
+      "rationale": "Demonstration question and process context."
+    },
+    "mechanics-plan": {
+      "kind": "evidence",
+      "milestones": [
+        "system-mobility"
+      ],
+      "rationale": "Planned mechanics evidence; not executed."
+    },
+    "carrier-plan": {
+      "kind": "evidence",
+      "milestones": [
+        "system-energy"
+      ],
+      "rationale": "Planned electrical carrier layout; not physical acceptance."
+    }
+  }
+}

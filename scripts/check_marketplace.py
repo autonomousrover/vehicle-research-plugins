@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def check():
     marketplace = json.loads((ROOT / '.agents/plugins/marketplace.json').read_text())
+    release = json.loads((ROOT / 'marketplace-release.json').read_text())
+    assert re.fullmatch(r'\d+\.\d+\.\d+',release['version'])
     assert marketplace['name'] and marketplace['interface']['displayName']
     names = set()
     for entry in marketplace['plugins']:
@@ -25,6 +27,7 @@ def check():
         assert entry['category']
         manifest = json.loads((plugin / '.codex-plugin/plugin.json').read_text())
         assert manifest['name'] == entry['name']
+        assert release['plugins'][entry['name']] == manifest['version'], 'release/plugin version mismatch'
         assert re.fullmatch(r'\d+\.\d+\.\d+', manifest['version'])
         assert manifest['description'] and manifest['interface']['displayName']
         skills = (plugin / manifest['skills']).resolve()
@@ -48,7 +51,8 @@ def check():
             assert agent['description'] and agent['developer_instructions']
             assert not {'sandbox_mode', 'approval_policy', 'mcp_servers'} & agent.keys()
         print(f'{entry["name"]} {manifest["version"]}: {len(skill_names)} skills; agent TOMLs valid')
-    print(f'Marketplace valid: {len(names)} plugin(s)')
+    assert set(release['plugins']) == names, 'release catalog differs from marketplace'
+    print(f'Marketplace {release["version"]} valid: {len(names)} plugin(s)')
 
 
 if __name__ == '__main__':

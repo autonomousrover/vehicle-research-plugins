@@ -1,0 +1,22 @@
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_release_packages_match_versions_and_are_reproducible(self):
+        spec=importlib.util.spec_from_file_location('package_release',ROOT/'scripts/package_release.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as d:
+            first=module.package(Path(d)/'first');second=module.package(Path(d)/'second')
+            self.assertEqual(first,second)
+            self.assertEqual(len(first),2)
+            with ZipFile(Path(d)/'first/engineering-story-0.1.0.zip') as archive:
+                self.assertIn('.codex-plugin/plugin.json',archive.namelist())
+                self.assertIn('skills/epic-story-writing/SKILL.md',archive.namelist())
+                self.assertIn('agents/engineering_evidence_classifier.toml',archive.namelist())
+                self.assertFalse(any('__pycache__' in p for p in archive.namelist()))
