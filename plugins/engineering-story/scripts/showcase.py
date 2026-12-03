@@ -196,6 +196,8 @@ def software_usage(registry, catalog):
         require(ID.fullmatch(tool['id']) and tool['name'].strip() and tool['matches'], 'Invalid catalog identity')
         for key in ['repository_url', 'documentation_url', 'license_evidence']:
             web(tool[key])
+        if 'overview' in tool:
+            require(isinstance(tool['overview'], str) and tool['overview'].strip(), 'Tool overview must be nonempty text')
         usage[tool['id']] = []
         for alias in tool['matches']:
             require(alias.strip() and alias not in aliases, 'Duplicate/empty software alias')
@@ -386,8 +388,8 @@ def rendered(root, registry, catalog, config, editions, usage):
         uses = ', '.join(f'<a href="{href(routes.get(ident, project["output"] + "/stages/" + ident + ".html"))}">{escape(ident)}</a>' for ident in usage[tool['id']]) or 'N/A'
         for ident in usage[tool['id']]:
             local(root, routes.get(ident, project['output'] + '/stages/' + ident + '.html'))
-        rows.append(f'<tr><th scope="row">{escape(tool["name"])}</th><td><a href="{escape(tool["repository_url"], quote=True)}">Repository</a> · <a href="{escape(tool["documentation_url"], quote=True)}">Documentation</a></td><td>{uses}</td></tr>')
-    software = '<section id="simulation-software"><h2>Open source engineering tools</h2><table><thead><tr><th>Software</th><th>Repository / documentation</th><th>Used in experiments</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></section>'
+        rows.append(f'<tr><th scope="row">{escape(tool["name"])}</th><td>{escape(tool.get("overview", "Overview not recorded"))}</td><td><a href="{escape(tool["repository_url"], quote=True)}">Repository</a> · <a href="{escape(tool["documentation_url"], quote=True)}">Documentation</a></td><td>{uses}</td></tr>')
+    software = '<section id="simulation-software"><h2>Open source engineering tools</h2><table><thead><tr><th>Software</th><th>Overview</th><th>Repository / documentation</th><th>Used in experiments</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></section>'
     history = '<section id="showcase-history"><h1>How the project progressed</h1>'
     for i, edition in enumerate(editions):
         published = edition['published_at'] or 'Publication date unknown'

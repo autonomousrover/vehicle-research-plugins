@@ -24,7 +24,14 @@ Own published engineering references and working interactive diagrams/viewers,
 alongside readable previews and screenshots. When Engineering Story is available,
 read project-showcase and its showcase contract for the catalog/archive overlay.
 Keep a permanent homepage table of open-source simulation software, official
-repo/docs and linked actual experiment usage or N/A. Reconcile recorded tool
+repo/docs and linked actual experiment usage or N/A. Require columns in this
+order: Software, Overview, Repository / documentation, Used in experiments.
+Overview belongs immediately to the right of Software and gives a brief, few-word
+plain-language description of what each tool does, including unused candidates.
+Maintain descriptions in the catalog (`overview`), fill missing ones from official
+sources and preserve the column on every rebuild or layout change. Check every
+row for a useful description; a usage claim or N/A is not an overview.
+Reconcile recorded tool
 names/versions against the catalog, preserve unused candidates, verify official
 source/license links and restore this table if a layout change removed it.
 Count actual CAD/layout/export/visualization tool execution with source, hashed

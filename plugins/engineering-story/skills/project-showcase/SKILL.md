@@ -37,7 +37,13 @@ with source, artifact and exact version evidence count as actual software usage,
 including documentation-kind design/layout/analysis records. Keep that evidence
 label; KiCad layout and Three.js replay do not imply physical bench validation. Explicitly explain excluded proprietary/unknown
 license tools. Keep exact run versions in notebooks, not a moving global version.
-The homepage must contain the simple software/references/usage table itself.
+The homepage must contain the table itself with columns in this order: Software,
+Overview, Repository / documentation, Used in experiments. Maintain a brief,
+few-word plain-language `overview` for every tool in `research/software.json`,
+including unused candidates. Describe its purpose from official sources; keep
+usage evidence separate. Restore missing descriptions and keep Overview directly
+to the right of Software through rebuilds and layout changes. Verify every row;
+a placeholder is a gap to resolve, not a completed description.
 
 Selection, order, preview, headline or claim changes automatically require
 preserving the actual outgoing confirmed presentation before replacement. Compare

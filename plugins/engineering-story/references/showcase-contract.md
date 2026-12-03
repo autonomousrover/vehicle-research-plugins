@@ -29,7 +29,8 @@ Copy `templates/software.json` and `templates/showcase.json` into the project's
 graph HTML path and `output` to an unused dedicated output directory. Build the
 research notebooks first so local notebook links exist.
 
-Each tool has a stable `id`, display `name`, exact registry-name `matches`,
+Each current tool has a stable `id`, display `name`, brief plain-language
+`overview` describing its purpose, exact registry-name `matches`,
 `repository_url`, `documentation_url` and `license_evidence` (official license
 source). Verify source ownership, license and live availability. For example,
 a catalog entry for an evaluated candidate has this shape; the entry alone
@@ -39,6 +40,7 @@ claims no use or endorsement:
 {
   "id": "mujoco",
   "name": "MuJoCo",
+  "overview": "Robot physics simulation",
   "matches": ["MuJoCo", "mujoco"],
   "repository_url": "https://github.com/google-deepmind/mujoco",
   "documentation_url": "https://mujoco.readthedocs.io/",
@@ -46,7 +48,12 @@ claims no use or endorsement:
 }
 ```
 
-The simple table has Software, Repository / documentation, Used in experiments.
+The simple table has Software, Overview, Repository / documentation, Used in
+experiments, in that order. Overview is a few-word description of what the tool
+does and sits immediately right of Software. Maintain it for every current entry,
+including unused candidates, and verify it survives rebuilding the homepage.
+Legacy catalogs without `overview` still load and render an explicit description
+gap; fill those gaps in the current catalog without rewriting frozen editions.
 Place the table itself prominently on the homepage with a stable
 `simulation-software` anchor; it is not merely a link to a buried reference page.
 Include considered but unused tools and display N/A. Usage joins exact software

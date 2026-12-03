@@ -37,7 +37,7 @@ def fixture(root):
     put(root, 'history/graph.html', '<h1>Full historical evidence graph</h1>')
     put(root, 'research/registry.json', json.dumps({'nodes': nodes, 'edges': []}))
     catalog = {'schema_version': 1, 'tools': [
-        {'id': 'model', 'name': 'Model Tool', 'matches': ['Model Tool'], 'repository_url': 'https://github.com/example/model',
+        {'id': 'model', 'name': 'Model Tool', 'overview': 'Physics & <robot> simulation', 'matches': ['Model Tool'], 'repository_url': 'https://github.com/example/model',
          'documentation_url': 'https://example.org/model', 'license_evidence': 'https://github.com/example/model/blob/main/LICENSE'},
         {'id': 'candidate', 'name': 'Candidate Tool', 'matches': ['Candidate Tool'], 'repository_url': 'https://github.com/example/candidate',
          'documentation_url': 'https://example.org/candidate', 'license_evidence': 'https://github.com/example/candidate/blob/main/LICENSE'}], 'excluded_software': {}}
@@ -66,6 +66,9 @@ class ShowcaseTests(unittest.TestCase):
         record(self.root, self.draft)
         build(self.root)
         text = (self.root / 'showcase-site/software.html').read_text()
+        self.assertIn('<th>Software</th><th>Overview</th><th>Repository / documentation</th>', text)
+        self.assertIn('Physics &amp; &lt;robot&gt; simulation', text)
+        self.assertIn('Overview not recorded', text)
         self.assertIn('N/A', text)
         self.assertIn('history/stages/experiment-0.html', text)
         self.assertIn('https://github.com/example/model', text)

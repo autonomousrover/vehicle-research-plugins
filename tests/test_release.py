@@ -11,8 +11,8 @@ ROOT=Path(__file__).resolve().parents[1]
 class ReleaseTests(unittest.TestCase):
     def test_current_release_versions(self):
         release = json.loads((ROOT / 'marketplace-release.json').read_text())
-        self.assertEqual(release, {'version': '0.6.1', 'plugins': {
-            'research-workflow': '0.6.0', 'engineering-story': '0.3.1'}})
+        self.assertEqual(release, {'version': '0.6.2', 'plugins': {
+            'research-workflow': '0.6.1', 'engineering-story': '0.3.2'}})
 
     def test_release_packages_match_versions_and_are_reproducible(self):
         spec=importlib.util.spec_from_file_location('package_release',ROOT/'scripts/package_release.py')

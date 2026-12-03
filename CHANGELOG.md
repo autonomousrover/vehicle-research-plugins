@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2 — 2026-12-02
+
+- Release Research Workflow 0.6.1 and Engineering Story 0.3.2.
+- Require a few-word Overview immediately right of Software in every homepage toolbox row, maintained through rebuilds and layout changes.
+- Render escaped catalog descriptions in the shared publisher; preserve legacy catalogs and immutable archives with an explicit missing-description label.
+
 ## 0.6.1 — 2026-12-02
 
 - Release Engineering Story 0.3.1; retain Research Workflow 0.6.0.

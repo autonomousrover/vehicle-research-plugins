@@ -1,12 +1,12 @@
 # Vehicle Research Plugins
 
 A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.6.1** contains two independently versioned plugins:
+**0.6.2** contains two independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.6.0 | Reproducible notebooks, evidence and chronological research history |
-| Engineering Milestones and Stories | 0.3.1 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
+| Research Workflow | 0.6.1 | Reproducible notebooks, evidence and chronological research history |
+| Engineering Milestones and Stories | 0.3.2 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 
 The lab, documentation site and marketplace are separate repositories. The
 plugins supply eleven skills, eleven explicit agent roles and standard-library Python
