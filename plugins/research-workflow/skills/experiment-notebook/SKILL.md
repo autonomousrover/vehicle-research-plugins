@@ -41,3 +41,7 @@ Run `visual-audit`, `validate` and `build`, inspect the generated notebook and g
 and return the record ID, tool versions, evidence paths, interpretation and
 remaining gaps. The `experiment_recorder` role owns notebook/provenance preparation;
 the integration owner applies shared registry changes.
+
+When the project declares a research-mcp project configuration, use mcp-catalog
+after the notebook/registry source changes are validated and committed to refresh
+the generated catalog and verify freshness and retrieval.

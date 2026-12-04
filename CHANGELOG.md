@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-03
+
+- Release Research Workflow 0.7.0; retain Engineering Story 0.3.2.
+- Add the discoverable mcp-catalog skill for the separate research-mcp server and one generated JSON overlay, with scoped notebook/graph/Pages routing for configured projects.
+- Preserve committed source authority, lab import pins, stable IDs, failed/superseded history and evidence boundaries; keep raw/binary evidence referenced.
+- Require source validators, deterministic export, payload integrity/freshness and positive/negative/superseded retrieval checks; distinguish published source code from a hosted server.
+- Cover the release versions and packaged skill/reference closure; add realistic behavior scenarios. No consuming research, global installation or publication is implied.
+
 ## 0.6.2 — 2026-12-02
 
 - Release Research Workflow 0.6.1 and Engineering Story 0.3.2.

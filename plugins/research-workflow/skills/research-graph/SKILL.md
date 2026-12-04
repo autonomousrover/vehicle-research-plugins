@@ -26,3 +26,7 @@ cycles using the underlying evidence. Never drop inconvenient history to pass.
 
 Return changed nodes/edges with reasons and a coverage count. For delegated work,
 the `research_graph_curator` role proposes changes for the single registry writer.
+
+When the project declares a research-mcp project configuration, use mcp-catalog
+after graph/import source changes are validated and committed; preserve the
+combined registry's stable IDs without duplicating imported lab nodes.

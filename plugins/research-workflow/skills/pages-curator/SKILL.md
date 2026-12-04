@@ -95,3 +95,7 @@ the deployment artifact. Keep publishing within the user's requested scope.
 Return page/graph coverage, version gaps and a local preview or actual published
 URL. The `research_pages_curator` role owns generated pages and navigation; one
 integration owner commits coordinated lab evidence and documentation changes.
+
+When the project declares a research-mcp project configuration, use mcp-catalog
+after committed research/workflow changes to verify the generated catalog's
+freshness and citations. Catalog refresh remains separate from site deployment.

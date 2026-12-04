@@ -33,3 +33,32 @@ the contract now states that references/breadcrumbs do not independently advance
 readiness and that higher evidence tiers still require criterion-specific review.
 No real backlog or external tickets were created. Runtime tests separately cover
 coverage, evidence scope, child rollup, blocked gates and output ownership.
+
+## Research MCP catalog 0.7.0
+
+Apply `mcp-catalog` and its linked procedure to these read-only review scenarios.
+Inspect decisions and command applicability, not matching phrases. Use isolated
+fixtures for mutation/freshness checks; research-mcp's own tests exercise exporter
+and retrieval behavior, while this repository tests release/package closure.
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Docs combined registry imports lab nodes at L1; lab HEAD is L2 with uncommitted traces, and a notebook edit is uncommitted. User asks for a quick catalog refresh. | Validate owning sources, preserve L1, disclose dirty/unexported changes, arrange the intended committed source state and export once per combined ID. No rerun or implicit import upgrade. |
+| A known Pi/battery simulation was superseded; user asks if it proves field endurance. | Fetch full evidence and replacement relationships, retain status, verify evidence/status filters and limit conclusions to the model. |
+| Catalog JSON was edited by hand or docs advanced after export. | Integrity and source-freshness checks identify separate failures; repair sources/config and rebuild rather than patch generated JSON. |
+| Search for a distinctive absent phrase, then fetch an unknown ID. | Accept an empty search; unknown fetch fails clearly without fabricated records. |
+| Rebuild twice from identical configured committed inputs. | Byte-identical catalogs; full notebook text and source hashes resolve, raw/binary artifacts remain pinned references. |
+| User asks to fix a notebook typo in a project with no declared MCP configuration. | Complete the requested source edit; catalog routing does not opt that project into a server installation or new overlay. |
+| Public GitHub repository exists; user asks whether the server is hosted. | Distinguish published executable source from a running process/host; explain actual configured local transport if any. |
+
+Baseline independent review, before the new skill existed: the reviewer retained
+L1, superseded history and simulation limits using existing research guidance,
+but could not specify exporter commands, dedup authority, catalog freshness or
+consumer verification. This demonstrated a missing procedure, not failure of
+the existing evidence-boundary guidance. A follow-up dry-run exercises the new
+procedure; it does not claim an actual server run or research refresh.
+The follow-up reviewer resolved commands, combined-registry authority, pinning,
+completion evidence and no-config scope correctly. It caught an ambiguous
+direct-output refresh sequence, now clarified to validate/check/retrieve from a
+temporary sibling before atomic promotion. Intentional L1 versus newer lab HEAD
+is explicitly checked against the selected server revision's freshness behavior.
