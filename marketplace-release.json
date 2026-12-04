@@ -1,7 +1,7 @@
 {
-  "version": "0.6.2",
+  "version": "0.7.0",
   "plugins": {
-    "research-workflow": "0.6.1",
+    "research-workflow": "0.7.0",
     "engineering-story": "0.3.2"
   }
 }

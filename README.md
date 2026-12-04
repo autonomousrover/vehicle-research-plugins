@@ -1,15 +1,15 @@
 # Vehicle Research Plugins
 
 A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.6.2** contains two independently versioned plugins:
+**0.7.0** contains two independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.6.1 | Reproducible notebooks, evidence and chronological research history |
+| Research Workflow | 0.7.0 | Reproducible notebooks, evidence, chronological history and MCP catalog upkeep |
 | Engineering Milestones and Stories | 0.3.2 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 
 The lab, documentation site and marketplace are separate repositories. The
-plugins supply eleven skills, eleven explicit agent roles and standard-library Python
+plugins supply twelve skills, eleven explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
 
 ## Install in Codex
@@ -53,6 +53,7 @@ existing files. It does not modify global Codex configuration. See
 | `$research-workflow:pages-curator` | Maintain engineering references, interactive views, homepage software table and archived showcase navigation |
 | `$research-workflow:visual-evidence` | Record figures, actual screenshots and their distinct capture provenance; enforce visual publication policy |
 | `$research-workflow:evidence-audit` | Review reproducibility and the claims supported by evidence |
+| `$research-workflow:mcp-catalog` | Refresh one generated research JSON catalog and verify source freshness and read-only retrieval |
 | `$engineering-story:milestone-mapping` | Classify evidence and define product/system acceptance |
 | `$engineering-story:evidence-navigation` | Organize system navigation beneath the visitor-facing showcase |
 | `$engineering-story:project-showcase` | Curate 3–4 interactive demonstrations, software usage/N/A and immutable showcase history |
@@ -66,6 +67,19 @@ Example request:
 
 Roles are available when invoked in a supporting Codex client. They are not
 background services; no scheduling or publishing is triggered by installation.
+
+For projects declaring a [research-mcp](https://github.com/pwdel/research-mcp)
+project configuration, `mcp-catalog` keeps the committed source repositories and
+one generated `research.json` consistent. Sources remain authoritative; full
+notebooks, graph/hierarchy, selected summaries and workflow guidance are exported
+with pinned paths, commits and hashes. Raw/binary evidence stays referenced.
+The skill covers deterministic export, validation/freshness and positive,
+negative and superseded retrieval checks. See the
+[catalog procedure](plugins/research-workflow/references/mcp-catalog.md).
+The separate server runs locally or on a separately configured host; publishing
+its code does not provide a hosted endpoint. Its catalog core is standard-library
+Python; the MCP SDK is an optional serving dependency. Installing this plugin
+does not install the server or authorize simulation, publishing or global setup.
 
 ## Try the sample
 
