@@ -46,7 +46,7 @@ and remaining client action. Never claim reinstall or reconnect without evidence
 
 Return exported, installed-on-disk and active-in-client states separately, with
 source/import commits, exporter version, payload hash, record coverage, checks
-actually run and remaining gaps. A catalog-only request ends after the requested
-export checks. This role is invoked by workflows; installing it does not create a
+actually run and remaining gaps. An export-only request ends after its requested
+export checks; an installed-catalog update includes reconnection verification. This role is invoked by workflows; installing it does not create a
 schedule. Schedule or remote-host deployment requires the user's requested scope.
 """
