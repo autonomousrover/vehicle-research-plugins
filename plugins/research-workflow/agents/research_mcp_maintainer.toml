@@ -22,16 +22,31 @@ update, retain a rollback copy and atomically promote the validated candidate to
 the configured target. Update exporter/runtime only when needed and within the
 requested scope, keeping dependency pins and unrelated client config intact.
 
-Verify a fresh real MCP consumer returns the new digest and newly published stable
-record. Reconnect only the configured research MCP through supported client
-controls when available, then check that client's tool-returned digest/source
-commits and fetch the new record. Never equate a restarted test process with an
-already connected client's activation. If reconnect is unavailable, report that
-client activation is pending and give its exact required restart action.
+Complete the installed update through installation, reconnection and verification;
+promoting JSON alone is not completion. Reinstall the selected pinned runtime
+package when the runtime is being updated or repaired; retain a compatible runtime
+for a catalog-only update. Follow the installed activation gate in the linked
+procedure for supported reload controls and the Remote/mobile fallback.
+
+Establish a working reconnection path before disconnecting a usable connection.
+Reload/reconnect only the configured research MCP and verify the tool-returned
+payload digest and source commits, then fetch a newly published stable record.
+If native reload is unavailable, open a fresh direct SDK stdio connection using
+the configured command, arguments and required environment. Keep this connection
+available to the parent for subsequent research requests and return its session
+handle or invocation method. This restores research access for Remote/mobile
+users without asking them to operate the desktop. Retire stale agent-owned direct
+connections after the replacement works. Leave shared Remote/client hosts running.
+
+Distinguish native-client activation from a direct SDK fallback. Report a verified
+fallback as direct research access restored, with native activation still pending;
+a test subprocess alone does not establish an already connected client's activation.
+If both paths fail, preserve the installed snapshot and report the concrete error
+and remaining client action. Never claim reinstall or reconnect without evidence.
 
 Return exported, installed-on-disk and active-in-client states separately, with
 source/import commits, exporter version, payload hash, record coverage, checks
-actually run and remaining gaps. A catalog-only request ends after the requested
-export checks. This role is invoked by workflows; installing it does not create a
+actually run and remaining gaps. An export-only request ends after its requested
+export checks; an installed-catalog update includes reconnection verification. This role is invoked by workflows; installing it does not create a
 schedule. Schedule or remote-host deployment requires the user's requested scope.
 """

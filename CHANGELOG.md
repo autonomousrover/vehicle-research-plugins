@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2 — 2026-12-05
+
+- Require installed MCP updates to complete reconnection and verify the served digest and new research record.
+- Add a live direct SDK fallback for Remote/mobile users when native reload is unavailable, with parent handoff and explicit native-client status.
+- Establish a working replacement before retiring stale owned connections; retain compatible runtimes for catalog-only updates and reinstall pinned packages for runtime updates/repair.
+
 ## 0.7.1 — 2026-12-05
 
 - Add research_mcp_maintainer and coordinator/Pages publication handoffs for configured MCP projects.

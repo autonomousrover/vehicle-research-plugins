@@ -35,3 +35,10 @@ To add just this new role to a project with existing agents, inspect its current
 `.codex/agents/research_mcp_maintainer.toml`, then copy the new definition only
 when absent; preserve existing customized roles. The all-role installer still
 refuses conflicting filenames. Agent installation does not schedule execution.
+
+Installed updates include reconnection and digest verification. When native
+reload is unavailable to a Remote/mobile user, the maintainer establishes a
+verified direct SDK connection and hands its access method to the parent while
+reporting native activation separately. It keeps a usable connection until the
+replacement works. Runtime reinstall is required for a runtime update/repair;
+a catalog-only refresh retains a compatible runtime.
