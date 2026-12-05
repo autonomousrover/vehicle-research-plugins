@@ -107,3 +107,32 @@ a new catalog, restart/reconnect the MCP process to adopt it; an existing proces
 continues citing its loaded digest. A repository URL is source code, not a running
 server URL. Remote hosting, exposure and publication require their own requested
 deployment work.
+
+## Installed activation gate
+
+For an installed-server update, consumer verification is required. Read the MCP
+client's configured command/arguments to identify the actual served catalog;
+updating a repository copy alone does not update the installation. Preserve a
+rollback copy before atomic replacement and update any installation checksum
+manifest to match the promoted files. Use the selected pinned exporter/runtime
+when the installed version cannot reliably consume or build the new snapshot.
+Keep other MCP configuration and SDK pins unchanged.
+
+Compare against current published docs, server and workflow refs. A bundled
+catalog is reusable only when its source snapshot and selection still match the
+requested publication; otherwise rebuild from the selected committed sources.
+A clean lab HEAD ahead of the docs import remains a disclosed historical pin,
+not a reason to silently upgrade the import.
+
+Check a fresh real SDK consumer against the installed path, including a newly
+published stable ID. Reconnect only this MCP server via supported client controls
+when available and repeat through the connected tools. If the current session
+cannot reconnect, give the required client restart/reconnect action and mark
+active-in-client pending. A fresh subprocess proves the installed snapshot can
+be served; it does not prove the existing client has adopted it.
+
+Report three states: exported (validated digest/source commits), installed-on-disk
+(exact promoted path and rollback copy), and active-in-client (tool-returned digest
+and new-record fetch, or pending). The coordinator/Pages owner carries this
+handoff after publication. Recurring execution needs a separately configured
+trigger; the role itself is not a scheduled service.

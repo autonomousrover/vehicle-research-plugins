@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 — 2026-12-05
+
+- Add research_mcp_maintainer and coordinator/Pages publication handoffs for configured MCP projects.
+- Distinguish validated exports, installed snapshots and connected-client activation; require rollback preservation and actual tool digest verification for installed updates.
+- Retain Research Workflow catalog mechanics and Engineering Story 0.3.2; no recurring schedule is installed.
+
 ## 0.7.0 — 2026-12-03
 
 - Release Research Workflow 0.7.0; retain Engineering Story 0.3.2.

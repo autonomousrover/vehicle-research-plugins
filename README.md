@@ -1,15 +1,15 @@
 # Vehicle Research Plugins
 
 A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.7.0** contains two independently versioned plugins:
+**0.7.1** contains two independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.7.0 | Reproducible notebooks, evidence, chronological history and MCP catalog upkeep |
+| Research Workflow | 0.7.1 | Reproducible notebooks, evidence, chronological history and MCP catalog upkeep |
 | Engineering Milestones and Stories | 0.3.2 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 
 The lab, documentation site and marketplace are separate repositories. The
-plugins supply twelve skills, eleven explicit agent roles and standard-library Python
+plugins supply twelve skills, twelve explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
 
 ## Install in Codex
@@ -41,6 +41,9 @@ python3 plugins/engineering-story/scripts/milestones.py --root /absolute/path/to
 This copies TOML definitions into the target `.codex/agents/` without replacing
 existing files. It does not modify global Codex configuration. See
 [agent roles and routing](plugins/research-workflow/agents/README.md).
+The `research_mcp_maintainer` owns configured publication-to-installed-server
+refreshes, including connected-client digest verification; it is invoked by
+publication workflows and does not run on a schedule.
 
 ## Use the skills
 
