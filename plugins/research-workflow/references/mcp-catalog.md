@@ -124,15 +124,40 @@ requested publication; otherwise rebuild from the selected committed sources.
 A clean lab HEAD ahead of the docs import remains a disclosed historical pin,
 not a reason to silently upgrade the import.
 
-Check a fresh real SDK consumer against the installed path, including a newly
-published stable ID. Reconnect only this MCP server via supported client controls
-when available and repeat through the connected tools. If the current session
-cannot reconnect, give the required client restart/reconnect action and mark
-active-in-client pending. A fresh subprocess proves the installed snapshot can
-be served; it does not prove the existing client has adopted it.
+After every authorized installed update, complete installation, reconnection and
+verification. Reinstall the chosen pinned runtime package when updating or
+repairing that runtime, preserving its SDK dependency pins; catalog-only promotion
+does not require reinstalling a compatible package. Record the runtime version
+actually installed and the catalog digest actually served.
 
-Report three states: exported (validated digest/source commits), installed-on-disk
-(exact promoted path and rollback copy), and active-in-client (tool-returned digest
-and new-record fetch, or pending). The coordinator/Pages owner carries this
-handoff after publication. Recurring execution needs a separately configured
+Establish the reconnect path before disconnecting a usable connection. Prefer the
+client's supported reload/reconnect control for this MCP. A command that starts a
+separate app-server does not reload the existing thread. Discover supported CLI
+commands and control endpoints rather than guessing them. Stopping a server
+process can leave its existing transport closed; verify client recovery instead
+of assuming automatic restart. Leave shared client/Remote hosts running.
+
+If native reload is unavailable, including a Remote/mobile user without desktop
+access, open a fresh direct SDK stdio connection with the configured server
+command, arguments and required environment. Use the installed SDK's client API
+and the configured installed catalog path. Keep this connection available to the
+parent via its live session handle or reproducible invocation method so follow-up
+research can use it. Test search and fetch through that connection: require the
+new payload digest, expected source commits, and a newly published stable ID.
+Only after the replacement works, retire stale direct connections owned by this
+maintenance task. A closed native transport remains pending native activation.
+
+A verified direct connection restores research access and is distinct from
+reconnecting the built-in tool connection. A short-lived test process establishes
+only that the installed snapshot can be served. Report native activation and
+direct fallback availability separately; for a persistent fallback give the
+parent its session handle. If neither route works, preserve the usable installed
+snapshot and report the exact failure and remaining client action. Do not claim
+a package reinstall, native reconnect or live fallback that was not performed.
+
+Report exported (validated digest/source commits), installed-on-disk (promoted
+path and rollback copy), and active-in-client (native tool-returned digest and
+new-record fetch, or pending). When used, also report direct SDK connection state,
+verified digest and parent access method. The coordinator/Pages owner carries
+this handoff after publication. Recurring execution needs a separately configured
 trigger; the role itself is not a scheduled service.

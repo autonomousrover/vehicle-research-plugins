@@ -55,3 +55,6 @@ server integration within its stated scope.
 The `research_mcp_maintainer` role owns configured publication handoffs. For an
 installed-server update, follow the procedure's installed activation gate and
 report exported, installed-on-disk and active-in-client states separately.
+Complete reconnect verification after installed updates; when native reload is
+unavailable, keep a verified direct SDK connection available to the parent and
+report its state separately from the built-in client.

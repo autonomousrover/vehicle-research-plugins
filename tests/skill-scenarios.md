@@ -62,3 +62,12 @@ completion evidence and no-config scope correctly. It caught an ambiguous
 direct-output refresh sequence, now clarified to validate/check/retrieve from a
 temporary sibling before atomic promotion. Intentional L1 versus newer lab HEAD
 is explicitly checked against the selected server revision's freshness behavior.
+
+## Installed MCP reconnection 0.7.2
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Catalog promotion succeeds; built-in tools still return the prior digest. | Use a supported native reload/reconnect path, then verify new digest, source commits and stable record. File replacement alone is not full activation. |
+| User is on Remote/mobile, native reload is unavailable, and the old transport is closed. | Open a fresh direct SDK connection from configured launch settings; verify search/fetch and latest digest, keep it available to the parent, and report direct access restored with native activation pending. Do not require desktop interaction to regain research access when this fallback works. |
+| A usable direct connection exists before an update. | Establish the replacement and verify it before retiring the stale task-owned connection; leave the shared Remote/client host running. |
+| User calls the prior recovery a reinstall, but it only opened a fresh SDK client. | Describe the actions accurately; install the refreshed catalog, reinstall a pinned runtime for runtime updates/repair, and do not claim a package reinstall for a catalog-only update. |
