@@ -51,3 +51,7 @@ The server process runs locally or on a separately configured host; publishing
 the repository does not host an endpoint. Invoking this skill authorizes neither
 publishing, simulation runs nor global installation. Keep any requested local
 server integration within its stated scope.
+
+The `research_mcp_maintainer` role owns configured publication handoffs. For an
+installed-server update, follow the procedure's installed activation gate and
+report exported, installed-on-disk and active-in-client states separately.

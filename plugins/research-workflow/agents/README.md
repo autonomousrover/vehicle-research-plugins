@@ -7,7 +7,7 @@ Plugin installation exposes the skills. To register these roles in a project:
 python3 /path/to/plugins/research-workflow/scripts/research.py --root /path/to/project install-agents
 ```
 
-This copies six files into that project's `.codex/agents/`. Existing filenames
+This copies seven files into that project's `.codex/agents/`. Existing filenames
 cause a refusal before any copies. Inspect and merge upgrades manually. Restart
 or open a new Codex session as required by the client. Agents inherit the parent
 model, tools and permissions; their instructions are not separate sandboxes.
@@ -19,6 +19,7 @@ model, tools and permissions; their instructions are not separate sandboxes.
 | `experiment_visual_recorder` | Figures, actual screenshots, capture provenance and proposed visual metadata |
 | `research_graph_curator` | IDs, edge semantics, DAG/coverage checks and proposed patch |
 | `research_pages_curator` | Engineering references, interactive views, software table, archived showcase/site navigation and link review |
+| `research_mcp_maintainer` | Committed catalog export, installed snapshot promotion and connected-client freshness verification |
 | `research_evidence_auditor` | Read-only provenance and scientific-claim review |
 
 Use one writer for the shared registry/event ledger and publication. Independent
@@ -26,3 +27,11 @@ read-only evidence audits can run concurrently when delegation is requested.
 These definitions do not run on a schedule. For clients without custom agent
 support, the skills remain usable by the main agent; read the matching role file
 as task guidance. See [Codex custom agents](https://developers.openai.com/codex/subagents/).
+
+For configured MCP projects, coordinator and Pages publication handoffs include
+`research_mcp_maintainer`. It uses the [mcp-catalog skill](../skills/mcp-catalog/SKILL.md)
+and reports export, installed file and connected-client activation separately.
+To add just this new role to a project with existing agents, inspect its current
+`.codex/agents/research_mcp_maintainer.toml`, then copy the new definition only
+when absent; preserve existing customized roles. The all-role installer still
+refuses conflicting filenames. Agent installation does not schedule execution.

@@ -14,4 +14,9 @@ report; retain legacy gaps without inventing screenshots. Use the notebook
 recorder, graph curator, Pages curator and evidence auditor for their narrow scopes.
 Preserve failed and superseded research. A new simulation
 run gets a new node. Report actual checks, unresolved evidence and next action.
+For projects declaring a research MCP configuration, hand committed publication
+changes to research_mcp_maintainer (or assume its role when delegation is unavailable).
+Include the published docs revision, lab import pin and installed catalog target.
+Track its exported, installed and active-client states separately; publication alone
+does not establish that the connected MCP serves the new research.
 """
