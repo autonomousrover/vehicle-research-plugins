@@ -180,7 +180,9 @@ class WorkflowTests(unittest.TestCase):
     def test_agent_install_is_explicit_and_refuses_conflicts(self):
         self.run_cli('install-agents')
         agents = self.root / '.codex/agents'
-        self.assertEqual(len(list(agents.glob('*.toml'))), 7)
+        self.assertEqual(len(list(agents.glob('*.toml'))), 8)
+        self.assertEqual((agents / 'job_dispatcher.toml').read_bytes(),
+                         (ROOT / 'plugins/research-workflow/agents/job_dispatcher.toml').read_bytes())
         maintainer = agents / 'research_mcp_maintainer.toml'
         self.assertEqual(maintainer.read_bytes(),
                          (ROOT / 'plugins/research-workflow/agents/research_mcp_maintainer.toml').read_bytes())

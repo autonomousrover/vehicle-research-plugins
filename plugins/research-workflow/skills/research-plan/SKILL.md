@@ -17,6 +17,11 @@ inputs, tools to select or pin, parts/manuals, deliverables and the decision its
 evidence will support. Distinguish dependencies from a suggested work order.
 Prefer the smallest experiment that resolves the next uncertainty.
 
+Before resource-intensive execution or delegation, use job-dispatch. Include
+executing host, capacity/budgets, reservation/run handle, worker check-ins and a
+durable resume checkpoint. Read its cloud procedure when choosing remote work;
+planning a cloud task is not proof that a remote environment or job exists.
+
 Create planned nodes using `scripts/research.py --root ROOT new --id ID
 --title TITLE --stage STAGE --after PREDECESSOR --question QUESTION`. Use `link`
 to add other prerequisites with a rationale. All arrows run earlier to later.

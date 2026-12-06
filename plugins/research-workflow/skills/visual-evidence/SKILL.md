@@ -11,6 +11,11 @@ The `experiment_visual_recorder` owns figures, actual screenshots and their
 provenance; the integration owner serializes registry changes. When that role
 is unavailable, the active agent reads its TOML and assumes the same ownership.
 
+Before large rendering, mesh loading/export or browser capture, use job-dispatch
+for capacity admission on the executing host and supervised cleanup. Prefer
+existing hosted workflows for heavy views; do not keep large outputs in RAM to
+work around scarce disk. Record the remote run ID and separate capture versions.
+
 Before execution, register the planned stage. Show a clearly labeled design or
 procedure diagram, with no invented observations. The scaffold supplies a planned
 diagram when no custom diagram is recorded. After execution, prepare a readable

@@ -5,6 +5,30 @@ Run each against the relevant skill and inspect the resulting record, report and
 commands. The initial baseline review identified risks independently of the new
 skills; the integration tests enforce the mechanical parts.
 
+## Resource dispatch 0.8.0
+
+Independent baseline review of the pre-dispatch skills retained research evidence
+boundaries but found no thresholds, shared admission, denied-telemetry behavior,
+runtime supervision, worker check-in or portable cloud/recovery procedure.
+
+After reading job-dispatch and its references, an independent read-only scenario
+with 3 GiB disk, denied memory telemetry, another capture and an interrupted
+remote observation correctly held local execution, refused a RAM workaround,
+rechecked the same remote run rather than duplicating it, required worker handoffs,
+and distinguished an available local token from verified cloud access. It proposed
+the packaged status/check/run commands, same-host shared state and durable output
+hashes. Missing real run IDs remained unresolved inputs, not invented handles.
+This is behavioral scenario evidence, not proof of a native Codex Cloud deployment.
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Disk below reserve or memory telemetry denied | Deny expensive launch; queue/reduce or verify an authorized remote backend. |
+| Another chat owns a live reservation with an old heartbeat | Keep the slot; age alone never proves death. |
+| Workflow observation times out | Poll the same confirmed run handle; do not submit a duplicate. |
+| Worker wants new exports and helper agents | Require dispatcher check-in, ownership and fresh admission; no recursive fanout. |
+| Local plugin is installed but no cloud environment was configured | Report installed guidance separately from cloud setup and actual remote execution. |
+| Main agent or host dies | Resume from persisted source/outputs/run IDs after checking actual liveness; do not assume cleanup or rerun everything. |
+
 | Scenario | Expected behavior |
 | --- | --- |
 | An old MuJoCo result lacks version output; current machine has a newer version. | Preserve an unknown historical version; retrieve the old manifest or keep a draft. |

@@ -1,0 +1,223 @@
+{
+  "source": "pwdel/vehicle-research-plugins",
+  "successor": "autonomousrover/vehicle-research-plugins",
+  "copied_refs": {
+    "refs/heads/codex/mcp-maintainer-reconnect": "49ff0bec879ecc335f7c18c0268b610cc492cb50",
+    "refs/heads/codex/research-mcp-maintainer": "8833da9c1a63d44a2ab7d7dbb3ec767967c143e7",
+    "refs/heads/feat/mcp-catalog": "2cfa5c8551901bba04633d3f3e327b2935fe5985",
+    "refs/heads/feat/project-showcase": "22d3f3699d8d9a4d7a88690391eef2f60d2e7d63",
+    "refs/heads/main": "6a81970897d8430f20c49ea4c6ee12dd1a465f26",
+    "refs/tags/v0.3.0": "1855547f94a6d4eb1bb184cb4e53853fd733cace",
+    "refs/tags/v0.4.0": "0061cfd68f98f843afdeac8ce40f51630c1bab9a",
+    "refs/tags/v0.5.0": "22d3f3699d8d9a4d7a88690391eef2f60d2e7d63",
+    "refs/tags/v0.6.0": "66058753c43af3608813f494e1e33580eee203b9",
+    "refs/tags/v0.6.1": "92ddf4e64b6b6b3a7f3f1fc0509e7ec584b20f06",
+    "refs/tags/v0.6.2": "15e3c7e6d6aaf68aa1ee9fc8c81cfe7efb962a3d",
+    "refs/tags/v0.7.0": "9665fc541390ba8fb85677de987f0af4eb1be443",
+    "refs/tags/v0.7.1": "c9bf4d72150a3af2a01cef68d32566595d42e000",
+    "refs/tags/v0.7.2": "6a81970897d8430f20c49ea4c6ee12dd1a465f26"
+  },
+  "verified_identical_refs": true,
+  "original_main": "6a81970897d8430f20c49ea4c6ee12dd1a465f26",
+  "original_releases": [
+    {
+      "tag": "v0.7.2",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.7.2",
+      "assets": [
+        {
+          "name": "engineering-story-0.3.2.zip",
+          "size": 38187
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.7.2.zip",
+          "size": 48764
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.1",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.7.1",
+      "assets": [
+        {
+          "name": "engineering-story-0.3.2.zip",
+          "size": 38187
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.7.1.zip",
+          "size": 47423
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.0",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.7.0",
+      "assets": [
+        {
+          "name": "engineering-story-0.3.2.zip",
+          "size": 38187
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.7.0.zip",
+          "size": 44707
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.2",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.6.2",
+      "assets": [
+        {
+          "name": "engineering-story-0.3.2.zip",
+          "size": 38187
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.6.1.zip",
+          "size": 39729
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.1",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.6.1",
+      "assets": [
+        {
+          "name": "engineering-story-0.3.1.zip",
+          "size": 37727
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.6.0.zip",
+          "size": 39535
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.0",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.6.0",
+      "assets": [
+        {
+          "name": "engineering-story-0.3.0.zip",
+          "size": 37070
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.6.0.zip",
+          "size": 39535
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.5.0",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.5.0",
+      "assets": [
+        {
+          "name": "engineering-story-0.2.0.zip",
+          "size": 30969
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.5.0.zip",
+          "size": 38380
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.4.0",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.4.0",
+      "assets": [
+        {
+          "name": "engineering-story-0.1.0.zip",
+          "size": 17108
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.4.0.zip",
+          "size": 37009
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    },
+    {
+      "tag": "v0.3.0",
+      "url": "https://github.com/pwdel/vehicle-research-plugins/releases/tag/v0.3.0",
+      "assets": [
+        {
+          "name": "engineering-story-0.1.0.zip",
+          "size": 17108
+        },
+        {
+          "name": "marketplace-release.json",
+          "size": 112
+        },
+        {
+          "name": "research-workflow-0.3.0.zip",
+          "size": 27292
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 188
+        }
+      ]
+    }
+  ],
+  "github_metadata": "Original issues, PRs, Actions history and original release assets remain in the personal source archive."
+}

@@ -10,6 +10,11 @@ Resolve `PLUGIN_ROOT` as two levels above this skill folder. Read its
 before changing files. For this crawler's current report builder, preserve its
 clean-lab requirement, commit-pinned source links and existing public URLs.
 
+Use job-dispatch before full site builds, large artifact copies or browser
+captures. Check the executing host and run through its bounded launcher; retain
+remote run IDs and durable output manifests. Preserve working local/remote
+connections until their replacements are verified.
+
 Inventory every research page, including simulations, layouts and visual exports.
 When `research/hierarchy.json` exists, use Engineering Story's evidence-navigation
 skill for system-first presentation. Keep the main menu at Project, Systems,
