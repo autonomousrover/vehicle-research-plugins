@@ -44,6 +44,17 @@ class DispatcherTests(unittest.TestCase):
             return self.m.run_job(self.root, self.state, policy or self.policy,
                                   job, [sys.executable, '-c', code])
 
+    def test_group_rss_sums_group_members_and_excludes_other_jobs(self):
+        rows = ' 321 1024\n 321 2048\n 999 900000\n 321 512\n'
+        with mock.patch.object(self.m, '_capture', return_value=rows):
+            self.assertEqual(self.m.group_rss_bytes(321), (1024 + 2048 + 512) * 1024)
+            self.assertEqual(self.m.group_rss_bytes(777), 0)
+
+    def test_group_rss_propagates_observation_failure(self):
+        with mock.patch.object(self.m, '_capture', side_effect=PermissionError('ps denied')):
+            with self.assertRaises(PermissionError):
+                self.m.group_rss_bytes(321)
+
     def test_missing_or_low_capacity_denies_without_launch(self):
         marker = self.root / 'launched'
         for index, (field, value) in enumerate([('disk_free_bytes', 0), ('memory_available_bytes', 0),

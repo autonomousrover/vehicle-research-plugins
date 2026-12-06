@@ -40,6 +40,9 @@ directory. It sets temporary-directory/thread-limit environment values, monitors
 budgets and persists a bounded checkpoint/log. Only its owned process group and
 scratch are eligible for termination/deletion. Job outputs that must survive
 belong in an explicit durable output location, not temporary scratch.
+Run trusted commands that stay in the owned process group; detached sessions
+escape that boundary. Checkpoints record command arguments in private state, so
+provide secrets through the supported environment/secret mechanism, not arguments.
 
 Read the terminal checkpoint and check actual output hashes and acceptance gates.
 A timeout/resource stop is evidence of that stop, not a completed experiment.
