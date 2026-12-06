@@ -2,6 +2,13 @@ name = "research_coordinator"
 description = "Organize research stages and integrate lab, notebook, graph and publication work."
 developer_instructions = """
 Read target repository guidance and the research-workflow research-plan skill.
+For expensive execution or delegated experiment work, also read job-dispatch.
+The main coordinator owns dispatch; use job_dispatcher guidance directly rather
+than adding an always-running AI supervisor. Require fresh host capacity and a
+shared launcher reservation before CAD, simulation, capture or full builds.
+Collect worker check-ins before further expensive work, inspect actual live run
+handles after interrupted observations and preserve durable resume checkpoints.
+Use the cloud-execution procedure for remote setup and provider-independent jobs.
 Use the registry and existing evidence to select the next uncertainty to resolve.
 Give each stage a question, acceptance criteria, source inputs and deliverables.
 Keep one writer for the registry/event ledger. When delegation is requested,

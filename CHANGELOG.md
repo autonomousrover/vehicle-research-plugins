@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 — 2026-12-06
+
+- Establish AutonomousRover as the active marketplace while preserving original Git branches/tags and retaining the personal repository as an archive.
+- Add job-dispatch skill, dispatcher role and standard-library macOS/Linux resource admission and supervised execution.
+- Add shared-host reservations, bounded resource/time/output budgets, owned-process cleanup and durable checkpoints.
+- Route research planning, experiments, full builds and captures through resource-aware execution.
+- Add portable Codex Cloud/GitHub Actions setup, usage, artifact and recovery methodology, plus a hosted guarded smoke check.
+- Preserve engineering-story 0.3.2 and the existing research schema/evidence contracts.
+
+
 ## 0.7.2 — 2026-12-05
 
 - Require installed MCP updates to complete reconnection and verify the served digest and new research record.

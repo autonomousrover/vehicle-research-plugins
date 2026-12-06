@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from zipfile import ZipFile
@@ -12,8 +14,30 @@ ROOT=Path(__file__).resolve().parents[1]
 class ReleaseTests(unittest.TestCase):
     def test_current_release_versions(self):
         release = json.loads((ROOT / 'marketplace-release.json').read_text())
-        self.assertEqual(release, {'version': '0.7.2', 'plugins': {
-            'research-workflow': '0.7.2', 'engineering-story': '0.3.2'}})
+        self.assertEqual(release, {'version': '0.8.0', 'plugins': {
+            'research-workflow': '0.8.0', 'engineering-story': '0.3.2'}})
+
+    def test_dispatch_package_runs_outside_the_checkout(self):
+        spec = importlib.util.spec_from_file_location('package_release', ROOT / 'scripts/package_release.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            module.package(root / 'release')
+            version = json.loads((ROOT / 'marketplace-release.json').read_text())['plugins']['research-workflow']
+            with ZipFile(root / 'release' / f'research-workflow-{version}.zip') as archive:
+                archive.extractall(root / 'installed')
+            installed = root / 'installed'
+            for path in ['skills/job-dispatch/SKILL.md', 'agents/job_dispatcher.toml',
+                         'references/job-dispatch.md', 'references/cloud-execution.md',
+                         'references/dispatch-policy.json', 'references/remote-dispatch-policy.json']:
+                self.assertTrue((installed / path).is_file(), path)
+            result = subprocess.run([sys.executable, '-B', str(installed / 'scripts/job_dispatch.py'),
+                                     'status', '--workspace', str(root),
+                                     '--state-root', str(root / 'state')],
+                                    capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIsInstance(json.loads(result.stdout), dict)
 
     def test_research_package_has_discoverable_mcp_skill_and_reference_closure(self):
         spec = importlib.util.spec_from_file_location('package_release', ROOT / 'scripts/package_release.py')
@@ -32,7 +56,7 @@ class ReleaseTests(unittest.TestCase):
                                     for prompt in manifest['interface']['defaultPrompt']))
                 # The ZIP must be usable outside the checkout: every local
                 # Markdown reference reachable from this skill is included.
-                pending = [skill_path]
+                pending = [skill_path, 'skills/job-dispatch/SKILL.md']
                 visited = set()
                 while pending:
                     current = pending.pop()

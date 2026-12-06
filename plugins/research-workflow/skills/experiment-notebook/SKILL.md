@@ -8,6 +8,11 @@ description: Use when recording simulation, CAD/layout, 3-D export, bench or fie
 Resolve `PLUGIN_ROOT` as two levels above this skill folder. Read its
 `references/research-contract.md`. Use `templates/notebook.md` for every notebook.
 
+Use job-dispatch before expensive execution. Record the executing host/backend,
+source revision, reviewed resource policy, job/run handle and durable checkpoint
+alongside the reproduction command. Report resource stops as execution outcomes;
+they do not authorize silently rerunning or replacing the original evidence.
+
 Create/register the planned node before execution. Define hypothesis, units,
 seeds, inputs, acceptance criteria and reproduction commands. Capture exact
 runtime, simulator, layout/CAD, 3-D/export and relevant package versions in the

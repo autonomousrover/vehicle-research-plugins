@@ -1,0 +1,38 @@
+name: Dispatch smoke
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dispatch-smoke-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Observe runner capacity
+        run: python -B plugins/research-workflow/scripts/job_dispatch.py status --workspace "$GITHUB_WORKSPACE"
+      - name: Execute bounded marketplace validation
+        run: |
+          python -B plugins/research-workflow/scripts/job_dispatch.py run \
+            --workspace "$GITHUB_WORKSPACE" \
+            --policy plugins/research-workflow/references/remote-dispatch-policy.json \
+            --state-root "$RUNNER_TEMP/autonomousrover-dispatch" \
+            --job-id "validation-${GITHUB_RUN_ID}" -- \
+            python -B scripts/check_marketplace.py > "$RUNNER_TEMP/dispatch-result.json"
+          cat "$RUNNER_TEMP/dispatch-result.json"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: dispatch-smoke-${{ github.run_id }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/dispatch-result.json
+            ${{ runner.temp }}/autonomousrover-dispatch/

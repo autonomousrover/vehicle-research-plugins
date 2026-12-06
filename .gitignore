@@ -5,3 +5,4 @@ __pycache__/
 examples/crawler/research-site/
 examples/crawler/milestones/
 *.tmp
+.codebase-graph/

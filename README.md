@@ -1,20 +1,30 @@
 # Vehicle Research Plugins
 
 A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.7.2** contains two independently versioned plugins:
+**0.8.0** contains two independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.7.2 | Reproducible notebooks, evidence, chronological history and MCP catalog upkeep |
+| Research Workflow | 0.8.0 | Research evidence, resource-aware dispatch, cloud execution and MCP catalog upkeep |
 | Engineering Milestones and Stories | 0.3.2 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 
 The lab, documentation site and marketplace are separate repositories. The
-plugins supply twelve skills, twelve explicit agent roles and standard-library Python
+plugins supply thirteen skills, thirteen explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
 
 ## Install in Codex
 
-From this checkout:
+The active source is [autonomousrover/vehicle-research-plugins](https://github.com/autonomousrover/vehicle-research-plugins). The personal `pwdel` repository is retained as a deprecated historical archive.
+
+Install the reviewed release from Git (independent of any SocialPredict checkout):
+
+```sh
+codex plugin marketplace add autonomousrover/vehicle-research-plugins --ref v0.8.0
+codex plugin add research-workflow@vehicle-research-plugins
+codex plugin add engineering-story@vehicle-research-plugins
+```
+
+For development, from this checkout:
 
 ```sh
 codex plugin marketplace add .
@@ -50,6 +60,7 @@ publication workflows and does not run on a schedule.
 | Skill | Use |
 | --- | --- |
 | `$research-workflow:research-setup` | Connect lab/docs repositories and plan existing-page migration |
+| `$research-workflow:job-dispatch` | Supervise bounded jobs, host capacity, worker check-ins and portable cloud/recovery handoffs |
 | `$research-workflow:research-plan` | Define stages, dependencies and experiment acceptance criteria |
 | `$research-workflow:experiment-notebook` | Record tool versions, evidence, parts/manuals and experimental results |
 | `$research-workflow:research-graph` | Register stages and preserve directed historical lineage |
@@ -266,3 +277,24 @@ and result destinations in display fingerprints. Missing historical fields stay
 explicitly unknown; old canonical records recover omitted fields only from their
 own immutable frozen cards. Existing archives remain unchanged. Site adapters
 comparing archived identities should call `edition_presentation(root, edition)`.
+
+## Resource-aware execution and cloud work
+
+Use `$research-workflow:job-dispatch` before expensive CAD/simulation, mesh exports,
+full site builds, large downloads and browser captures. The main coordinator owns
+the queue and worker check-ins. The portable Python launcher checks the executing
+host, locks a shared reservation ledger, supervises its own process group and
+retains a bounded checkpoint/log. Unknown capacity denies admission.
+
+Read the [dispatch contract](plugins/research-workflow/references/job-dispatch.md)
+and [cloud setup/recovery procedure](plugins/research-workflow/references/cloud-execution.md).
+Default local concurrency is one expensive job. The small remote policy is for
+validation; choose CAD budgets from measured runner requirements. External apps,
+commands that bypass the launcher and host failure remain outside its guarantees.
+Local plugin hooks are not cloud enforcement; this release installs no hidden
+global hook, background AI supervisor, scheduler or paid compute.
+
+For ownership migration, rollback and local cutover evidence, see
+[the 0.8.0 migration record](docs/migration-0.8.0.md). Historical tags preserve
+original commit IDs; original issues, PR discussions, Actions history and release
+assets remain accessible in the personal source archive.
