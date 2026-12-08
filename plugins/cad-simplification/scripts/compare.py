@@ -133,22 +133,34 @@ def layer_accounting(layer, alternative, unknowns):
         unknowns.append('alternative.layer: changed connections have no endpoint/hardware accounting')
     connection_ids = set()
     length, terminations = Decimal(0), 0
-    for connection in changes:
+    for index, connection in enumerate(changes):
         require(isinstance(connection, dict), 'layer connection must be an object')
+        label = connection.get('id') or f'row-{index}'
         for name in ('id', 'from_endpoint', 'to_endpoint'):
-            text(connection.get(name), f'layer.connection.{name}')
-        require(connection['id'] not in connection_ids, 'duplicate layer connection ID')
-        connection_ids.add(connection['id'])
-        require(connection['from_endpoint'] != connection['to_endpoint'], 'connection endpoints must differ')
+            if connection.get(name) is None:
+                unknowns.append(f'alternative.layer.{label}: missing {name}')
+            else:
+                text(connection[name], f'layer.connection.{name}')
+        if connection.get('id') is not None:
+            require(connection['id'] not in connection_ids, 'duplicate layer connection ID')
+            connection_ids.add(connection['id'])
+        if connection.get('from_endpoint') is not None and connection.get('to_endpoint') is not None:
+            require(connection['from_endpoint'] != connection['to_endpoint'], 'connection endpoints must differ')
         hardware = connection.get('inventory_ids', [])
         require(isinstance(hardware, list) and all(isinstance(item, str) for item in hardware),
                 'connection.inventory_ids must be identifiers')
         refs = connection.get('evidence', [])
         references(refs, 'layer.connection.evidence')
         if not hardware or not set(hardware) <= set(ids) & parts or not refs:
-            unknowns.append(f"alternative.layer.{connection['id']}: unresolved connection hardware/evidence")
-        length += Decimal(str(number(connection.get('wire_length_mm'), 'connection.wire_length_mm')))
-        terminations += number(connection.get('terminations'), 'connection.terminations', count=True)
+            unknowns.append(f'alternative.layer.{label}: unresolved connection hardware/evidence')
+        if connection.get('wire_length_mm') is None:
+            unknowns.append(f'alternative.layer.{label}: unknown wire_length_mm')
+        else:
+            length += Decimal(str(number(connection['wire_length_mm'], 'connection.wire_length_mm')))
+        if connection.get('terminations') is None:
+            unknowns.append(f'alternative.layer.{label}: unknown terminations')
+        else:
+            terminations += number(connection['terminations'], 'connection.terminations', count=True)
     for name, total in [('wire_length_mm', length), ('terminations', Decimal(terminations))]:
         measurement = alternative['metrics'].get(name)
         if measurement is not None and total > Decimal(str(measurement)):

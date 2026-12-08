@@ -184,6 +184,13 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(report['recommendation'], 'keep-baseline')
         self.assertTrue(any('bend_radius' in failure for failure in report['failed_checks']))
 
+    def test_partial_connection_measurements_remain_unknown(self):
+        for name in ['wire_length_mm', 'terminations', 'from_endpoint', 'to_endpoint', 'id']:
+            data = self.beneficial()
+            data['alternative']['layer']['connection_changes'][0][name] = None
+            with self.subTest(name=name):
+                self.assertEqual(self.module.compare(data)['recommendation'], 'insufficient-evidence')
+
     def test_decimal_equality_and_nearby_thresholds(self):
         data = self.beneficial()
         data['baseline']['metrics']['cost_usd'] = 0.30

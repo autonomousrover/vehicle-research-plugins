@@ -9,7 +9,7 @@ dpkg-query -W freecad-python3 'libfreecad*' python3 python3-yaml
 # package path. Use distro Python to match the apt native-extension ABI.
 cad_library_path=$(/usr/bin/python3 - <<'PY'
 from pathlib import Path
-paths = sorted(Path('/usr/lib').glob('freecad*/lib/FreeCAD.so'))
+paths = sorted({path.resolve() for path in Path('/usr/lib').glob('freecad*/lib/FreeCAD.so')})
 if len(paths) != 1:
     raise SystemExit(f'Expected one FreeCAD extension, found {paths}')
 print(paths[0].parent)
