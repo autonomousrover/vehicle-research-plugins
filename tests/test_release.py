@@ -14,8 +14,55 @@ ROOT=Path(__file__).resolve().parents[1]
 class ReleaseTests(unittest.TestCase):
     def test_current_release_versions(self):
         release = json.loads((ROOT / 'marketplace-release.json').read_text())
-        self.assertEqual(release, {'version': '0.8.0', 'plugins': {
-            'research-workflow': '0.8.0', 'engineering-story': '0.3.2'}})
+        self.assertEqual(release, {'version': '0.9.0', 'plugins': {
+            'research-workflow': '0.8.0', 'engineering-story': '0.3.2',
+            'cad-topology': '0.1.0', 'cad-simplification': '0.1.0'}})
+
+    def test_cad_packages_run_independently_and_include_local_references(self):
+        spec = importlib.util.spec_from_file_location('package_release', ROOT / 'scripts/package_release.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        plugins = {
+            'cad-topology': ('check-geometry', 'cad_geometry_specialist', 'geometry.py'),
+            'cad-simplification': ('compare-assemblies', 'assembly_simplification_specialist', 'compare.py'),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            module.package(root / 'release')
+            for name, (skill, role, script) in plugins.items():
+                with ZipFile(root / 'release' / f'{name}-0.1.0.zip') as archive:
+                    self.assertIn(f'agents/{role}.toml', archive.namelist())
+                    pending = [f'skills/{skill}/SKILL.md']
+                    visited = set()
+                    while pending:
+                        member = pending.pop()
+                        if member in visited:
+                            continue
+                        visited.add(member)
+                        self.assertIn(member, archive.namelist())
+                        content = archive.read(member).decode()
+                        for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)', content):
+                            if target.startswith(('https://', 'http://', '#')):
+                                continue
+                            plugin = ROOT / 'plugins' / name
+                            resolved = (plugin / member).parent.joinpath(target.split('#')[0]).resolve()
+                            self.assertTrue(resolved.is_relative_to(plugin))
+                            reference = resolved.relative_to(plugin).as_posix()
+                            self.assertIn(reference, archive.namelist())
+                            if reference.endswith('.md'):
+                                pending.append(reference)
+                    installed = root / name
+                    archive.extractall(installed)
+                result = subprocess.run([sys.executable, '-B', str(installed / 'scripts' / script), '--help'],
+                                        cwd=root, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                if name == 'cad-simplification':
+                    result = subprocess.run([
+                        sys.executable, '-B', str(installed / 'scripts' / script), 'compare',
+                        str(installed / 'examples/comparison.json'), '--output', str(root / 'report')],
+                        cwd=root, capture_output=True, text=True, timeout=15)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(json.loads(result.stdout)['recommendation'], 'insufficient-evidence')
 
     def test_dispatch_package_runs_outside_the_checkout(self):
         spec = importlib.util.spec_from_file_location('package_release', ROOT / 'scripts/package_release.py')
@@ -82,7 +129,7 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             first=module.package(Path(d)/'first');second=module.package(Path(d)/'second')
             self.assertEqual(first,second)
-            self.assertEqual(len(first),2)
+            self.assertEqual(len(first),4)
             version=json.loads((ROOT/'marketplace-release.json').read_text())['plugins']['engineering-story']
             with ZipFile(Path(d)/'first'/f'engineering-story-{version}.zip') as archive:
                 self.assertIn('.codex-plugin/plugin.json',archive.namelist())

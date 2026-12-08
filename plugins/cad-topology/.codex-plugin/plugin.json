@@ -1,0 +1,17 @@
+{
+  "name": "cad-topology",
+  "version": "0.1.0",
+  "description": "Audit CAD meshes, B-rep solids and sketches with FreeCAD and record bounded repair candidates.",
+  "author": {
+    "name": "Vehicle Research Project"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CAD Topology",
+    "shortDescription": "Audit CAD topology and repair copies",
+    "longDescription": "Use native FreeCAD checks on selected geometry, record source and runtime provenance, and evaluate explicitly scoped repair candidates without editing the original.",
+    "defaultPrompt": [
+      "Use $cad-topology:check-geometry to audit the selected mesh, solid or sketch and identify a bounded repair if needed."
+    ]
+  }
+}

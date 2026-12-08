@@ -1,0 +1,123 @@
+{
+  "alternative": {
+    "accounting_evidence": [],
+    "checks": {
+      "assembly_access": {
+        "evidence": [],
+        "status": "unknown"
+      },
+      "clearance": {
+        "evidence": [],
+        "status": "unknown"
+      },
+      "electrical_ratings": {
+        "evidence": [],
+        "status": "unknown"
+      },
+      "geometry_validity": {
+        "evidence": [],
+        "status": "unknown"
+      }
+    },
+    "id": "alternative",
+    "interfaces_complete": false,
+    "inventory": [],
+    "inventory_complete": false,
+    "layer": {
+      "connection_changes": [],
+      "description": "Hypothetical tray connection envelope; hardware not selected",
+      "evidence": [],
+      "interfaces_changed": null,
+      "inventory_ids": [],
+      "kind": "undecided-interface",
+      "status": "conceptual"
+    },
+    "metrics": {
+      "assembly_steps": null,
+      "cost_usd": null,
+      "envelope_volume_mm3": null,
+      "installed_parts": null,
+      "mass_g": null,
+      "service_disconnects": null,
+      "terminations": null,
+      "wire_length_mm": null
+    },
+    "model_artifact": {
+      "path": "alternative-envelope.json",
+      "sha256": "57b7ae0551eda9369b6b261ec5aa270df1f251cf794cd849c1f269e97c6d94ea"
+    },
+    "stage": "conceptual"
+  },
+  "baseline": {
+    "accounting_evidence": [],
+    "checks": {
+      "assembly_access": {
+        "evidence": [],
+        "status": "unknown"
+      },
+      "clearance": {
+        "evidence": [],
+        "status": "unknown"
+      },
+      "electrical_ratings": {
+        "evidence": [],
+        "status": "unknown"
+      },
+      "geometry_validity": {
+        "evidence": [],
+        "status": "unknown"
+      }
+    },
+    "id": "baseline",
+    "interfaces_complete": false,
+    "inventory": [],
+    "inventory_complete": false,
+    "metrics": {
+      "assembly_steps": null,
+      "cost_usd": null,
+      "envelope_volume_mm3": null,
+      "installed_parts": null,
+      "mass_g": null,
+      "service_disconnects": null,
+      "terminations": null,
+      "wire_length_mm": null
+    },
+    "model_artifact": {
+      "path": "baseline-envelope.json",
+      "sha256": "4d33ea7af2060ccbc14f4e5ff09db664d0c1b36a2a6cb713b6f5a38ac84cc5cd"
+    },
+    "stage": "conceptual"
+  },
+  "equivalence": {
+    "electrical": {
+      "evidence": [],
+      "status": "unknown"
+    },
+    "functional": {
+      "evidence": [],
+      "status": "unknown"
+    }
+  },
+  "objectives": {
+    "service_disconnects": {
+      "minimum_improvement": 1
+    }
+  },
+  "regression_budgets": {
+    "assembly_steps": 0,
+    "cost_usd": 0,
+    "envelope_volume_mm3": 0,
+    "installed_parts": 0,
+    "mass_g": 0,
+    "service_disconnects": 0,
+    "terminations": 0,
+    "wire_length_mm": 0
+  },
+  "required_checks": [
+    "geometry_validity",
+    "clearance",
+    "electrical_ratings",
+    "assembly_access"
+  ],
+  "schema_version": 1
+}

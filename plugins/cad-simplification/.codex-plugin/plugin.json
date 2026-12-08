@@ -1,0 +1,15 @@
+{
+  "name": "cad-simplification",
+  "version": "0.1.0",
+  "description": "Compare a baseline assembly with an alternative mounting or connection layer using explicit engineering objectives and complete hardware accounting.",
+  "author": {"name": "Vehicle Research Project"},
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CAD Assembly Simplification",
+    "shortDescription": "Compare intermediate assembly designs",
+    "longDescription": "Build a conceptual intermediate layer, reuse native geometry checks and compare complete physical alternatives without treating fewer mesh faces as engineering acceptance.",
+    "defaultPrompt": [
+      "Use $cad-simplification:compare-assemblies to compare this assembly with an intermediate connection or mounting layer and keep the baseline intact."
+    ]
+  }
+}

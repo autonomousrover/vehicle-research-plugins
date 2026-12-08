@@ -1,0 +1,53 @@
+name: Native CAD verification
+on:
+  push:
+    paths:
+      - 'plugins/cad-*/**'
+      - 'tests/*cad*'
+      - 'tests/*layer*'
+      - '.github/scripts/cad-native-checks.sh'
+      - '.github/scripts/cad-native-container.sh'
+      - '.github/cad-native-policy.json'
+      - '.github/workflows/cad-native.yml'
+  pull_request:
+    paths:
+      - 'plugins/cad-*/**'
+      - 'tests/*cad*'
+      - 'tests/*layer*'
+      - '.github/scripts/cad-native-checks.sh'
+      - '.github/scripts/cad-native-container.sh'
+      - '.github/cad-native-policy.json'
+      - '.github/workflows/cad-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-cad-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Admit dependency installation and native smoke tests on this host
+        run: |
+          python3 -B plugins/research-workflow/scripts/job_dispatch.py check \
+            --workspace "$GITHUB_WORKSPACE" --policy .github/cad-native-policy.json
+          python3 -B plugins/research-workflow/scripts/job_dispatch.py run \
+            --workspace "$GITHUB_WORKSPACE" --policy .github/cad-native-policy.json \
+            --job-id "native-cad-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" -- \
+            bash .github/scripts/cad-native-container.sh > "$RUNNER_TEMP/native-result.json"
+          cat "$RUNNER_TEMP/native-result.json"
+      - name: Clean up only the owned native test container
+        if: always()
+        run: docker rm --force "cad-native-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >/dev/null 2>&1 || true
+      - name: Retain success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: native-cad-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/native-result.json
+            ~/.local/state/autonomousrover-dispatch/

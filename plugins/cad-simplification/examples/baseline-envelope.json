@@ -1,0 +1,18 @@
+{
+  "envelopes": [
+    {
+      "id": "controller",
+      "origin_mm": [
+        0,
+        0,
+        0
+      ],
+      "size_mm": [
+        10,
+        10,
+        5
+      ]
+    }
+  ],
+  "status": "conceptual"
+}

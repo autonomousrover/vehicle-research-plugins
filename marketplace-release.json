@@ -1,7 +1,9 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "plugins": {
     "research-workflow": "0.8.0",
-    "engineering-story": "0.3.2"
+    "engineering-story": "0.3.2",
+    "cad-topology": "0.1.0",
+    "cad-simplification": "0.1.0"
   }
 }
