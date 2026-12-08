@@ -1,22 +1,26 @@
 # Vehicle Research Plugins
 
-A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.8.0** contains two independently versioned plugins:
+A small Codex plugin marketplace for the autonomous vehicle project. Development
+candidate **0.9.0** contains four independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
 | Research Workflow | 0.8.0 | Research evidence, resource-aware dispatch, cloud execution and MCP catalog upkeep |
 | Engineering Milestones and Stories | 0.3.2 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
+| CAD Topology | 0.1.0 | Native FreeCAD mesh/sketch/solid checks and bounded repairs on copies |
+| CAD Assembly Simplification | 0.1.0 | Compare complete alternatives with an intermediate connection or mounting layer |
 
 The lab, documentation site and marketplace are separate repositories. The
-plugins supply thirteen skills, thirteen explicit agent roles and standard-library Python
+plugins supply fifteen skills, fifteen explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
 
 ## Install in Codex
 
 The active source is [autonomousrover/vehicle-research-plugins](https://github.com/autonomousrover/vehicle-research-plugins). The personal `pwdel` repository is retained as a deprecated historical archive.
 
-Install the reviewed release from Git (independent of any SocialPredict checkout):
+Install the existing reviewed 0.8.0 release from Git (independent of any
+SocialPredict checkout). The two new CAD plugins are source-development entries
+until the 0.9.0 candidate is reviewed and released:
 
 ```sh
 codex plugin marketplace add autonomousrover/vehicle-research-plugins --ref v0.8.0
@@ -30,6 +34,8 @@ For development, from this checkout:
 codex plugin marketplace add .
 codex plugin add research-workflow@vehicle-research-plugins
 codex plugin add engineering-story@vehicle-research-plugins
+codex plugin add cad-topology@vehicle-research-plugins
+codex plugin add cad-simplification@vehicle-research-plugins
 ```
 
 Or open the Codex/ChatGPT desktop Plugins Directory, choose **Vehicle Research
@@ -46,6 +52,8 @@ Custom agent roles require a separate explicit project installation:
 ```sh
 python3 plugins/research-workflow/scripts/research.py --root /absolute/path/to/project install-agents
 python3 plugins/engineering-story/scripts/milestones.py --root /absolute/path/to/project install-agents
+python3 plugins/cad-topology/scripts/geometry.py install-agent --root /absolute/path/to/project
+python3 plugins/cad-simplification/scripts/compare.py install-agent --root /absolute/path/to/project
 ```
 
 This copies TOML definitions into the target `.codex/agents/` without replacing
@@ -72,6 +80,16 @@ publication workflows and does not run on a schedule.
 | `$engineering-story:evidence-navigation` | Organize system navigation beneath the visitor-facing showcase |
 | `$engineering-story:project-showcase` | Curate 3–4 interactive demonstrations, software usage/N/A and immutable showcase history |
 | `$engineering-story:epic-story-writing` | Prepare acceptance-driven engineering epics and stories |
+| `$cad-topology:check-geometry` | Classify geometry, audit native FreeCAD models and apply explicit bounded repairs to copies |
+| `$cad-simplification:compare-assemblies` | Build a conceptual intermediate layer and compare complete engineering alternatives |
+
+The CAD plugins do not install FreeCAD or launch jobs during installation.
+Use [topology requests](plugins/cad-topology/references/geometry-requests.md)
+and the [assembly comparison contract](plugins/cad-simplification/references/comparison-contract.md)
+for reproducible inputs. The latter treats miniature DIN rail as one possible
+part, not a required architecture. Fewer display triangles alone cannot justify
+replacing an assembly. Native CAD, meshing and dependency installation follow
+Research Workflow's shared-host resource admission.
 
 Example request:
 

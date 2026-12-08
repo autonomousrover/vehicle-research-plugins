@@ -27,6 +27,18 @@
         "authentication": "ON_USE"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "cad-topology",
+      "source": {"source": "local", "path": "./plugins/cad-topology"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
+      "category": "Productivity"
+    },
+    {
+      "name": "cad-simplification",
+      "source": {"source": "local", "path": "./plugins/cad-simplification"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
+      "category": "Productivity"
     }
   ]
 }

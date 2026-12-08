@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CAD topology request",
+  "$comment": "The CLI also checks file type, FCStd selection requirements, endpoint identity and relative numeric bounds.",
+  "type": "object",
+  "required": ["schema_version", "source", "kind", "units"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "source": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["mesh", "brep", "sketch"]},
+    "units": {"const": "mm"},
+    "objects": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"}
+    },
+    "bop_check": {"type": "boolean", "default": false},
+    "sketch_coincidence_mm": {"$ref": "#/$defs/positive"},
+    "sketch_search_mm": {"$ref": "#/$defs/positive"},
+    "repair": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "mesh"}}},
+      "then": {"properties": {"repair": {"$ref": "#/$defs/meshRepair"}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "brep"}}},
+      "then": {"properties": {"repair": {"$ref": "#/$defs/brepRepair"}}},
+      "else": {"properties": {"bop_check": false}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "sketch"}}},
+      "then": {
+        "required": ["objects", "sketch_coincidence_mm", "sketch_search_mm"],
+        "properties": {"repair": {"$ref": "#/$defs/sketchRepair"}}
+      },
+      "else": {"properties": {"sketch_coincidence_mm": false, "sketch_search_mm": false}}
+    }
+  ],
+  "$defs": {
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "endpoint": {
+      "type": "array",
+      "minItems": 2,
+      "prefixItems": [{"type": "integer", "minimum": 0}, {"enum": [1, 2]}],
+      "items": false
+    },
+    "meshRepair": {
+      "required": ["operation"], "additionalProperties": false,
+      "properties": {
+        "operation": {"enum": ["mesh-remove-duplicate-facets", "mesh-harmonize-normals"]}
+      }
+    },
+    "brepRepair": {
+      "required": ["operation", "precision_mm", "min_tolerance_mm", "max_tolerance_mm"],
+      "additionalProperties": false,
+      "properties": {
+        "operation": {"const": "brep-fix"},
+        "precision_mm": {"$ref": "#/$defs/positive"},
+        "min_tolerance_mm": {"$ref": "#/$defs/positive"},
+        "max_tolerance_mm": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "sketchRepair": {
+      "required": ["operation", "endpoints", "max_move_mm"], "additionalProperties": false,
+      "properties": {
+        "operation": {"const": "sketch-coincide"},
+        "endpoints": {
+          "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/endpoint"}
+        },
+        "max_move_mm": {"$ref": "#/$defs/positive"}
+      }
+    }
+  }
+}

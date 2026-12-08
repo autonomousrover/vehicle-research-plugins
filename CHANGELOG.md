@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 — development candidate
+
+- Add independently versioned cad-topology 0.1.0 with native FreeCAD checks,
+  explicit repair requests, source preservation and a geometry specialist role.
+- Add cad-simplification 0.1.0 with conceptual layer construction, engineering
+  objective/regression comparisons and an assembly simplification specialist.
+- Keep miniature rail optional; distinguish representation savings from physical
+  simplification and retain incomplete hardware/electrical evidence as unknown.
+- Add pure/helper tests, independent package checks and bounded hosted native
+  verification. Preserve research-workflow 0.8.0 and engineering-story 0.3.2.
+- No active CAD changes, native dependency installation, agent registration,
+  scheduling, research publication or MCP catalog refresh is implied.
+
 ## 0.8.0 — 2026-12-06
 
 - Establish AutonomousRover as the active marketplace while preserving original Git branches/tags and retaining the personal repository as an archive.

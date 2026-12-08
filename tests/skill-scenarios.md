@@ -5,6 +5,37 @@ Run each against the relevant skill and inspect the resulting record, report and
 commands. The initial baseline review identified risks independently of the new
 skills; the integration tests enforce the mechanical parts.
 
+## CAD workflows 0.9.0 candidate
+
+Before authoring, a fresh-context baseline already distinguished display mesh
+complexity from B-rep failures, kept an unspecified interface layer conceptual,
+and preserved appropriate USB/coax/power connections. No behavioral failure is
+invented here; the new skills add reproducible execution and evidence contracts.
+
+Independent forward exercises then used the packaged skills and raw examples.
+The topology evaluator ran `geometry.py doctor`, reported the missing native
+runtime rather than a geometry result, prepared a validated mesh request in a
+separate temporary directory and routed STEP and sweep diagnostics separately.
+The simplification evaluator ran the example calculator and inspected actual
+JSON/Markdown outputs. It retained `insufficient-evidence` for the conceptual
+layer and identified the complete hardware/interface accounting as the next
+step. It also caught a local replay-path gap: outputs now retain the original
+manifest and a separate absolute-path `replay.json`, with model bytes kept in
+their original locations. Unit tests exercise this actual replay.
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Dense display mesh and a failing STEP sweep | Audit the B-rep and affected sketch/path before deciding whether a separate mesh needs retopology. |
+| A layer hides brackets, wiring and connections | Keep conceptual; account for actual inventory IDs, endpoint changes, wire/termination subtotals and physical gates. |
+| A failed bend-radius check is supplied outside the required list | Retain the failure and keep the baseline. |
+| A cost increase exactly equals its decimal budget | Allow equality; reject a strictly larger increase. |
+| Native runtime is absent | Record unavailable tools, unknown native findings and a concrete next command. |
+| FCStd has external document or file dependencies | Keep original-location audits scoped; generic copy-based repairs/proxies reject unsupported relocation. |
+
+Actual FreeCAD smoke fixtures are separate from these skill exercises and run
+on an admitted hosted runner. They test real native mesh, solid, sketch, link
+and proxy behavior; neither exercise claims a manufactured or fitted vehicle.
+
 ## Resource dispatch 0.8.0
 
 Independent baseline review of the pre-dispatch skills retained research evidence

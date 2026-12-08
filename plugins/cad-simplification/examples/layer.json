@@ -1,0 +1,13 @@
+{
+  "id": "tray_interface",
+  "origin_mm": [
+    15,
+    0,
+    0
+  ],
+  "size_mm": [
+    3,
+    10,
+    5
+  ]
+}

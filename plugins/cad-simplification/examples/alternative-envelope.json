@@ -1,0 +1,31 @@
+{
+  "envelopes": [
+    {
+      "id": "controller",
+      "origin_mm": [
+        0,
+        0,
+        0
+      ],
+      "size_mm": [
+        10,
+        10,
+        5
+      ]
+    },
+    {
+      "id": "tray_interface",
+      "origin_mm": [
+        15,
+        0,
+        0
+      ],
+      "size_mm": [
+        3,
+        10,
+        5
+      ]
+    }
+  ],
+  "status": "conceptual"
+}
