@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0 — development candidate
+## 0.9.0 — 2026-12-08
 
 - Add independently versioned cad-topology 0.1.0 with native FreeCAD checks,
   explicit repair requests, source preservation and a geometry specialist role.

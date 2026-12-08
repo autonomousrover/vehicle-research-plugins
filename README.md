@@ -1,7 +1,7 @@
 # Vehicle Research Plugins
 
-A small Codex plugin marketplace for the autonomous vehicle project. Development
-candidate **0.9.0** contains four independently versioned plugins:
+A small Codex plugin marketplace for the autonomous vehicle project. Release
+**0.9.0** contains four independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
@@ -18,14 +18,15 @@ tools. Project evidence and planning artifacts live in the consuming repositorie
 
 The active source is [autonomousrover/vehicle-research-plugins](https://github.com/autonomousrover/vehicle-research-plugins). The personal `pwdel` repository is retained as a deprecated historical archive.
 
-Install the existing reviewed 0.8.0 release from Git (independent of any
-SocialPredict checkout). The two new CAD plugins are source-development entries
-until the 0.9.0 candidate is reviewed and released:
+Install the reviewed 0.9.0 release from Git (independent of any SocialPredict
+checkout):
 
 ```sh
-codex plugin marketplace add autonomousrover/vehicle-research-plugins --ref v0.8.0
+codex plugin marketplace add autonomousrover/vehicle-research-plugins --ref v0.9.0
 codex plugin add research-workflow@vehicle-research-plugins
 codex plugin add engineering-story@vehicle-research-plugins
+codex plugin add cad-topology@vehicle-research-plugins
+codex plugin add cad-simplification@vehicle-research-plugins
 ```
 
 For development, from this checkout:
