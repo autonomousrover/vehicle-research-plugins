@@ -27,10 +27,11 @@ class NativeLayerTests(unittest.TestCase):
                 box.Shape = Part.makeBox(2, 3, 4)
                 part.recompute()
                 part.saveAs(str(root / 'part.FCStd'))
+                source = root / 'assembly.FCStd'
+                assembly.saveAs(str(source))
                 link = assembly.addObject('App::Link', 'ControllerLink')
                 link.LinkedObject = box
                 assembly.recompute()
-                source = root / 'assembly.FCStd'
                 assembly.saveAs(str(source))
             finally:
                 App.closeDocument(assembly.Name)
