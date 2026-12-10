@@ -1,6 +1,6 @@
 # Research MCP catalog procedure
 
-The separate [research-mcp repository](https://github.com/pwdel/research-mcp)
+The separate [research-mcp repository](https://github.com/autonomousrover/research-mcp)
 owns the exporter, catalog schema and read-only MCP server. This plugin owns the
 research workflow guidance. Use an exact server release/full commit, preserve its
 lock/version evidence and follow that revision's project-config schema and help.
