@@ -101,7 +101,7 @@ Example request:
 Roles are available when invoked in a supporting Codex client. They are not
 background services; no scheduling or publishing is triggered by installation.
 
-For projects declaring a [research-mcp](https://github.com/pwdel/research-mcp)
+For projects declaring a [research-mcp](https://github.com/autonomousrover/research-mcp)
 project configuration, `mcp-catalog` keeps the committed source repositories and
 one generated `research.json` consistent. Sources remain authoritative; full
 notebooks, graph/hierarchy, selected summaries and workflow guidance are exported

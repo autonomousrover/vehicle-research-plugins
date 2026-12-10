@@ -13,7 +13,7 @@ overlay. Resolve `PLUGIN_ROOT` two levels above this skill folder. Read its
 Locate the project's declared research-mcp project configuration, catalog output,
 source checkout mappings and pinned server release/full commit. The crawler
 configuration is `projects/crawler.json` in
-[research-mcp](https://github.com/pwdel/research-mcp). Use the selected revision's
+[research-mcp](https://github.com/autonomousrover/research-mcp). Use the selected revision's
 CLI/help and record the exact server/tool version. If no MCP configuration is
 declared, report that gap or configure it within the requested scope; ordinary
 notebook work alone does not enable the overlay.
