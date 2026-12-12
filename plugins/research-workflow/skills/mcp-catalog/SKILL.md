@@ -9,6 +9,9 @@ Source repositories own the research; `research.json` is a generated read-only
 overlay. Resolve `PLUGIN_ROOT` two levels above this skill folder. Read its
 `references/research-contract.md` and, for commands and retrieval checks,
 [the catalog procedure](../../references/mcp-catalog.md).
+Read [the client lifecycle rules](../../references/mcp-lifecycle.md) before
+opening SDK connections or changing client registration. Verification connections
+are bounded and close in `finally`; do not retain a fallback server between tasks.
 
 Locate the project's declared research-mcp project configuration, catalog output,
 source checkout mappings and pinned server release/full commit. The crawler
@@ -55,6 +58,6 @@ server integration within its stated scope.
 The `research_mcp_maintainer` role owns configured publication handoffs. For an
 installed-server update, follow the procedure's installed activation gate and
 report exported, installed-on-disk and active-in-client states separately.
-Complete reconnect verification after installed updates; when native reload is
-unavailable, keep a verified direct SDK connection available to the parent and
-report its state separately from the built-in client.
+Complete reconnect verification after installed updates. When native reload is
+unavailable, use a bounded direct SDK check, close it, and report native activation
+as pending. Return a reproducible invocation, never an unattended live handle.

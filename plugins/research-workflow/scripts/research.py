@@ -137,6 +137,15 @@ def install_agents(root):
     print(f'Installed {len(files)} custom agents in {destination}')
 
 
+def audit_agents(root):
+    result = {}
+    for source in sorted((PLUGIN / 'agents').glob('*.toml')):
+        target = within(root, '.codex/agents/' + source.name)
+        result[source.name] = ('missing' if not target.is_file() else
+                               'current' if target.read_bytes() == source.read_bytes() else 'review-merge-required')
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', required=True, type=Path, help='Explicit documentation/project root')
@@ -164,6 +173,7 @@ def main():
     commands.add_parser('build', help='Validate and generate a static research site')
     commands.add_parser('visual-audit', help='Read-only JSON coverage report, including legacy visual gaps')
     commands.add_parser('install-agents', help='Explicitly install project-scoped Codex custom agent TOMLs')
+    commands.add_parser('audit-agents', help='Read-only comparison of installed roles with this plugin version')
     args = parser.parse_args()
     root = args.root.resolve()
     if not root.is_dir():
@@ -181,6 +191,8 @@ def main():
             link(root, args)
         elif args.command == 'install-agents':
             install_agents(root)
+        elif args.command == 'audit-agents':
+            print(json.dumps(audit_agents(root), indent=2))
         else:
             project, registry = load(root)
             nodes = validate(root, project, registry, enforce_visual_policy=args.command != 'visual-audit')

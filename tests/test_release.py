@@ -14,8 +14,8 @@ ROOT=Path(__file__).resolve().parents[1]
 class ReleaseTests(unittest.TestCase):
     def test_current_release_versions(self):
         release = json.loads((ROOT / 'marketplace-release.json').read_text())
-        self.assertEqual(release, {'version': '0.9.0', 'plugins': {
-            'research-workflow': '0.8.0', 'engineering-story': '0.3.2',
+        self.assertEqual(release, {'version': '0.9.1', 'plugins': {
+            'research-workflow': '0.8.1', 'engineering-story': '0.3.2',
             'cad-topology': '0.1.0', 'cad-simplification': '0.1.0'}})
 
     def test_cad_packages_run_independently_and_include_local_references(self):
@@ -97,6 +97,12 @@ class ReleaseTests(unittest.TestCase):
                 skill_path = 'skills/mcp-catalog/SKILL.md'
                 self.assertIn(skill_path, archive.namelist())
                 self.assertIn('agents/research_mcp_maintainer.toml', archive.namelist())
+                lifecycle = archive.read('references/mcp-lifecycle.md').decode()
+                self.assertIn('do not rely on editing a cache', lifecycle)
+                role = archive.read('agents/research_mcp_maintainer.toml').decode()
+                self.assertIn('never a persistent live handle', role)
+                self.assertNotIn('Keep this connection', role)
+                self.assertIn('bounded direct SDK', archive.read('references/mcp-catalog.md').decode())
                 manifest = json.loads(archive.read('.codex-plugin/plugin.json'))
                 self.assertEqual(manifest['skills'], './skills/')
                 self.assertTrue(any('$research-workflow:mcp-catalog' in prompt

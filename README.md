@@ -1,11 +1,10 @@
 # Vehicle Research Plugins
 
-A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.9.0** contains four independently versioned plugins:
+A small Codex plugin marketplace for the autonomous vehicle project. The prepared **0.9.1** release contains four independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.8.0 | Research evidence, resource-aware dispatch, cloud execution and MCP catalog upkeep |
+| Research Workflow | 0.8.1 | Research evidence, resource-aware dispatch, cloud execution and MCP catalog upkeep |
 | Engineering Milestones and Stories | 0.3.2 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 | CAD Topology | 0.1.0 | Native FreeCAD mesh/sketch/solid checks and bounded repairs on copies |
 | CAD Assembly Simplification | 0.1.0 | Compare complete alternatives with an intermediate connection or mounting layer |
@@ -13,6 +12,11 @@ A small Codex plugin marketplace for the autonomous vehicle project. Release
 The lab, documentation site and marketplace are separate repositories. The
 plugins supply fifteen skills, fifteen explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
+
+Research Workflow 0.8.1 adds bounded MCP verification, project scope guidance,
+idle-memory lifecycle rules and `audit-agents`. Package regression checks retain
+these rules across upgrades. The currently reviewed installation remains 0.9.0
+until the prepared release is reviewed and published.
 
 ## Install in Codex
 
