@@ -31,18 +31,13 @@ procedure for supported reload controls and the Remote/mobile fallback.
 Establish a working reconnection path before disconnecting a usable connection.
 Reload/reconnect only the configured research MCP and verify the tool-returned
 payload digest and source commits, then fetch a newly published stable record.
-If native reload is unavailable, open a fresh direct SDK stdio connection using
-the configured command, arguments and required environment. Keep this connection
-available to the parent for subsequent research requests and return its session
-handle or invocation method. This restores research access for Remote/mobile
-users without asking them to operate the desktop. Retire stale agent-owned direct
-connections after the replacement works. Leave shared Remote/client hosts running.
-
-Distinguish native-client activation from a direct SDK fallback. Report a verified
-fallback as direct research access restored, with native activation still pending;
-a test subprocess alone does not establish an already connected client's activation.
-If both paths fail, preserve the installed snapshot and report the concrete error
-and remaining client action. Never claim reinstall or reconnect without evidence.
+If native reload is unavailable, use a bounded direct SDK async context with the
+configured command, arguments and environment. Verify search/fetch and the loaded
+hash, then close and reap the owned process in finally, including cancellation,
+timeouts and failed checks. Return a reproducible invocation and verified digest,
+never a persistent live handle. Report native activation as pending. Do not keep
+a fallback REPL or server between tasks, kill native/shared clients, or assume a
+separate app-server reconnects the current thread. Read the mcp-lifecycle reference.
 
 Return exported, installed-on-disk and active-in-client states separately, with
 source/import commits, exporter version, payload hash, record coverage, checks

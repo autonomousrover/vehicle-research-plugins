@@ -102,7 +102,9 @@ research-mcp serve research.json --transport streamable-http
 Choose one transport for the intended client. Verify initialize/list/call for
 read-only `search_research` and `fetch_research`, then read `research://catalog`
 and compare the snapshot/digest. Test the same retrieval cases through the
-client. The process loads and validates one snapshot at startup. After promoting
+client. Read [the lifecycle rules](mcp-lifecycle.md). Resource-efficient runtimes
+pin at startup and load/validate on first research use (`--eager` opts into startup
+validation). After promoting
 a new catalog, restart/reconnect the MCP process to adopt it; an existing process
 continues citing its loaded digest. A repository URL is source code, not a running
 server URL. Remote hosting, exposure and publication require their own requested
@@ -137,27 +139,18 @@ commands and control endpoints rather than guessing them. Stopping a server
 process can leave its existing transport closed; verify client recovery instead
 of assuming automatic restart. Leave shared client/Remote hosts running.
 
-If native reload is unavailable, including a Remote/mobile user without desktop
-access, open a fresh direct SDK stdio connection with the configured server
-command, arguments and required environment. Use the installed SDK's client API
-and the configured installed catalog path. Keep this connection available to the
-parent via its live session handle or reproducible invocation method so follow-up
-research can use it. Test search and fetch through that connection: require the
-new payload digest, expected source commits, and a newly published stable ID.
-Only after the replacement works, retire stale direct connections owned by this
-maintenance task. A closed native transport remains pending native activation.
-
-A verified direct connection restores research access and is distinct from
-reconnecting the built-in tool connection. A short-lived test process establishes
-only that the installed snapshot can be served. Report native activation and
-direct fallback availability separately; for a persistent fallback give the
-parent its session handle. If neither route works, preserve the usable installed
-snapshot and report the exact failure and remaining client action. Do not claim
-a package reinstall, native reconnect or live fallback that was not performed.
+If native reload is unavailable, perform a bounded direct SDK check with the
+configured command, arguments and environment. Use an `async with Client(...)`
+context, verify search/fetch and the expected hash/source commits, then close and
+reap the owned server in `finally`, including errors and cancellation. Return the
+verified result and a reproducible invocation for later research calls. Do not
+retain a fallback connection, background REPL, or persistent server between tasks.
+Report native-client activation as pending; a separate check does not reconnect
+an existing thread. Never terminate native/shared client processes to reload them.
 
 Report exported (validated digest/source commits), installed-on-disk (promoted
 path and rollback copy), and active-in-client (native tool-returned digest and
-new-record fetch, or pending). When used, also report direct SDK connection state,
-verified digest and parent access method. The coordinator/Pages owner carries
+new-record fetch, or pending). When used, report the bounded direct SDK check
+result, verified digest, reproducible command and confirmed child cleanup. The coordinator/Pages owner carries
 this handoff after publication. Recurring execution needs a separately configured
 trigger; the role itself is not a scheduled service.

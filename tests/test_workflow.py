@@ -190,6 +190,9 @@ class WorkflowTests(unittest.TestCase):
         first.write_text('custom existing agent')
         self.run_cli('install-agents', ok=False)
         self.assertEqual(first.read_text(), 'custom existing agent')
+        audit = json.loads(self.run_cli('audit-agents').stdout)
+        self.assertEqual(audit[first.name], 'review-merge-required')
+        self.assertEqual(audit[maintainer.name], 'current' if first != maintainer else 'review-merge-required')
 
     def test_amend_records_history_and_preserves_identity(self):
         self.init()

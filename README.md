@@ -1,11 +1,10 @@
 # Vehicle Research Plugins
 
-A small Codex plugin marketplace for the autonomous vehicle project. Release
-**0.9.0** contains four independently versioned plugins:
+A small Codex plugin marketplace for the autonomous vehicle project. Release **0.9.1** contains four independently versioned plugins:
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| Research Workflow | 0.8.0 | Research evidence, resource-aware dispatch, cloud execution and MCP catalog upkeep |
+| Research Workflow | 0.8.1 | Research evidence, resource-aware dispatch, cloud execution and MCP catalog upkeep |
 | Engineering Milestones and Stories | 0.3.2 | Product/system milestones, evidence classification, system-first Pages and optional agile epics/stories |
 | CAD Topology | 0.1.0 | Native FreeCAD mesh/sketch/solid checks and bounded repairs on copies |
 | CAD Assembly Simplification | 0.1.0 | Compare complete alternatives with an intermediate connection or mounting layer |
@@ -14,15 +13,20 @@ The lab, documentation site and marketplace are separate repositories. The
 plugins supply fifteen skills, fifteen explicit agent roles and standard-library Python
 tools. Project evidence and planning artifacts live in the consuming repositories.
 
+Research Workflow 0.8.1 adds bounded MCP verification, project scope guidance,
+idle-memory lifecycle rules and `audit-agents`. Package regression checks retain
+these rules across upgrades. After upgrading, audit installed custom agents and
+merge changed guidance without overwriting project customizations.
+
 ## Install in Codex
 
 The active source is [autonomousrover/vehicle-research-plugins](https://github.com/autonomousrover/vehicle-research-plugins). The personal `pwdel` repository is retained as a deprecated historical archive.
 
-Install the reviewed 0.9.0 release from Git (independent of any SocialPredict
+Install the 0.9.1 release from Git (independent of any SocialPredict
 checkout):
 
 ```sh
-codex plugin marketplace add autonomousrover/vehicle-research-plugins --ref v0.9.0
+codex plugin marketplace add autonomousrover/vehicle-research-plugins --ref v0.9.1
 codex plugin add research-workflow@vehicle-research-plugins
 codex plugin add engineering-story@vehicle-research-plugins
 codex plugin add cad-topology@vehicle-research-plugins
